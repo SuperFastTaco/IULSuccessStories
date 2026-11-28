@@ -107,6 +107,17 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
     return `$${num}`;
   };
 
+  const cardClass = "w-full bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-lg my-9 border border-slate-200 dark:border-slate-800";
+  const titleClass = "text-base font-bold mb-4 text-slate-900 dark:text-white tracking-tight";
+  const footnoteClass = "text-[13px] text-slate-500 dark:text-slate-400 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 leading-relaxed";
+  const tooltipStyle = {
+    borderRadius: '6px',
+    border: '1px solid #e2e8f0',
+    boxShadow: '0 4px 12px rgb(15 23 42 / 0.08)',
+    fontSize: '12px',
+    padding: '8px 10px'
+  };
+
   if (type === 'term-cost') {
     const data = [
       { age: 30, cost: 200 },
@@ -117,21 +128,23 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { age: 80, cost: 25000 },
     ];
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl my-12 border border-slate-100 dark:border-slate-800">
-        <h4 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">The "Fatal Flaw" of Term Insurance: Rising Costs</h4>
-        <ResponsiveContainer width="100%" height="80%">
-          <LineChart data={data} margin={{ top: 10, right: 10, left: 20, bottom: 25 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="age" label={{ value: 'Age', position: 'insideBottom', offset: -10 }} />
-            <YAxis width={80} tickFormatter={formatCurrencyCompact} label={{ value: 'Annual Premium ($)', angle: -90, position: 'insideLeft', offset: 10 }} />
-            <Tooltip 
-              contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-              formatter={(value) => [`$${value.toLocaleString()}`, 'Annual Cost']}
-            />
-            <Line type="monotone" dataKey="cost" stroke="#ef4444" strokeWidth={3} dot={{ r: 6, fill: '#ef4444' }} activeDot={{ r: 8 }} />
-          </LineChart>
-        </ResponsiveContainer>
-        <p className="text-sm text-slate-500 mt-4 italic text-center">By age 80, premiums become astronomically expensive, forcing most to drop coverage.</p>
+      <div className={cardClass}>
+        <h4 className={titleClass}>The "Fatal Flaw" of Term Insurance: Rising Annual Cost</h4>
+        <div className="h-[290px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={data} margin={{ top: 10, right: 14, left: 16, bottom: 22 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="age" tick={{ fontSize: 12, fill: '#64748b' }} label={{ value: 'Age', position: 'insideBottom', offset: -12, fontSize: 12, fill: '#64748b' }} />
+              <YAxis width={72} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={formatCurrencyCompact} label={{ value: 'Annual Premium ($)', angle: -90, position: 'insideLeft', offset: 6, fontSize: 12, fill: '#64748b' }} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(value) => [`$${Number(value).toLocaleString()}`, 'Annual Cost']}
+              />
+              <Line type="monotone" dataKey="cost" stroke="#dc2626" strokeWidth={2.5} dot={{ r: 4.5, fill: '#ffffff', stroke: '#dc2626', strokeWidth: 2 }} activeDot={{ r: 6 }} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+        <p className={footnoteClass}>By age 80, annual term premiums become prohibitively expensive, forcing most policyholders to drop coverage before a claim is ever paid.</p>
       </div>
     );
   }
@@ -150,23 +163,29 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { year: '2009', sp500: 26.5, iul: 12 },
     ];
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl my-12 border border-slate-100 dark:border-slate-800">
-        <h4 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">IUL 0% Floor vs. S&P 500 (Historical Example)</h4>
-        <ResponsiveContainer width="100%" height="80%">
-          <BarChart data={data} margin={{ top: 10, right: 10, left: 15, bottom: 15 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="year" />
-            <YAxis width={65} tickFormatter={(val) => `${val}%`} label={{ value: 'Annual Return (%)', angle: -90, position: 'insideLeft', offset: 10 }} />
-            <Tooltip 
-              contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-              formatter={(value) => [`${value}%`, '']}
-            />
-            <Legend verticalAlign="top" height={36}/>
-            <Bar dataKey="sp500" name="S&P 500" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="iul" name="IUL (0% Floor / 12% Cap)" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
-        <p className="text-sm text-slate-500 mt-4 italic text-center">The IUL eliminates the "valleys" of market crashes while capturing steady growth.</p>
+      <div className={cardClass}>
+        <h4 className={titleClass}>IUL 0% Floor vs. S&P 500 (Historical Example)</h4>
+        <div className="h-[300px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={data} margin={{ top: 6, right: 10, left: 10, bottom: 10 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#64748b' }} />
+              <YAxis width={60} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={(val) => `${val}%`} label={{ value: 'Annual Return (%)', angle: -90, position: 'insideLeft', offset: 6, fontSize: 12, fill: '#64748b' }} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(value) => [`${value}%`, '']}
+              />
+              <Legend verticalAlign="top" height={34} wrapperStyle={{ fontSize: '12px' }} />
+              <Bar dataKey="sp500" name="S&P 500" fill="#94a3b8" radius={[2, 2, 0, 0]}>
+                {data.map((entry, idx) => (
+                  <Cell key={`sp-${idx}`} fill={entry.sp500 < 0 ? '#dc2626' : '#94a3b8'} />
+                ))}
+              </Bar>
+              <Bar dataKey="iul" name="IUL (0% Floor / 12% Cap)" fill="#6d9b4c" radius={[2, 2, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <p className={footnoteClass}>Illustrative comparison of calendar-year S&P 500 returns versus a hypothetical 0% floor / 12% cap index crediting rule (before policy charges).</p>
       </div>
     );
   }
@@ -180,23 +199,25 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { year: 5, savings: 75000, iul: 1000000 },
     ];
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl my-12 border border-slate-100 dark:border-slate-800">
-        <h4 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">The "Safety Net" Gap: Savings vs. IUL Death Benefit</h4>
-        <ResponsiveContainer width="100%" height="80%">
-          <BarChart data={data} margin={{ top: 10, right: 10, left: 20, bottom: 25 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="year" label={{ value: 'Year', position: 'insideBottom', offset: -10 }} />
-            <YAxis width={80} tickFormatter={formatCurrencyCompact} label={{ value: 'Value ($)', angle: -90, position: 'insideLeft', offset: 10 }} />
-            <Tooltip 
-              contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-              formatter={(value) => [`$${value.toLocaleString()}`, '']}
-            />
-            <Legend verticalAlign="top" height={36}/>
-            <Bar dataKey="savings" name="Traditional Savings" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="iul" name="IUL Death Benefit" fill="#10b981" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
-        <p className="text-sm text-slate-500 mt-4 italic text-center">IUL provides an immediate, massive safety net that traditional savings takes decades to build.</p>
+      <div className={cardClass}>
+        <h4 className={titleClass}>The "Safety Net" Gap: Traditional Savings vs. IUL Death Benefit</h4>
+        <div className="h-[300px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={data} margin={{ top: 6, right: 10, left: 16, bottom: 22 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#64748b' }} label={{ value: 'Year', position: 'insideBottom', offset: -12, fontSize: 12, fill: '#64748b' }} />
+              <YAxis width={72} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={formatCurrencyCompact} label={{ value: 'Value ($)', angle: -90, position: 'insideLeft', offset: 6, fontSize: 12, fill: '#64748b' }} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(value) => [`$${Number(value).toLocaleString()}`, '']}
+              />
+              <Legend verticalAlign="top" height={34} wrapperStyle={{ fontSize: '12px' }} />
+              <Bar dataKey="savings" name="Traditional Savings" fill="#94a3b8" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="iul" name="IUL Death Benefit" fill="#6d9b4c" radius={[2, 2, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <p className={footnoteClass}>IUL provides an immediate tax-free family safety net from day one—coverage that traditional savings takes decades to accumulate.</p>
       </div>
     );
   }
@@ -216,21 +237,23 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { year: '2018', rate: 37 },
     ];
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl my-12 border border-slate-100 dark:border-slate-800">
-        <h4 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">US Historical Top Marginal Tax Rates</h4>
-        <ResponsiveContainer width="100%" height="80%">
-          <LineChart data={data} margin={{ top: 10, right: 10, left: 15, bottom: 15 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="year" />
-            <YAxis width={65} tickFormatter={(val) => `${val}%`} label={{ value: 'Tax Rate (%)', angle: -90, position: 'insideLeft', offset: 10 }} />
-            <Tooltip 
-              contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-              formatter={(value) => [`${value}%`, 'Top Rate']}
-            />
-            <Line type="stepAfter" dataKey="rate" stroke="#3b82f6" strokeWidth={3} dot={{ r: 4, fill: '#3b82f6' }} />
-          </LineChart>
-        </ResponsiveContainer>
-        <p className="text-sm text-slate-500 mt-4 italic text-center">We are currently in a historically low tax environment. The only direction is likely up.</p>
+      <div className={cardClass}>
+        <h4 className={titleClass}>U.S. Historical Top Marginal Tax Rates</h4>
+        <div className="h-[290px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={data} margin={{ top: 10, right: 12, left: 10, bottom: 10 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#64748b' }} />
+              <YAxis width={60} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={(val) => `${val}%`} label={{ value: 'Tax Rate (%)', angle: -90, position: 'insideLeft', offset: 6, fontSize: 12, fill: '#64748b' }} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(value) => [`${value}%`, 'Top Rate']}
+              />
+              <Line type="stepAfter" dataKey="rate" stroke="#363636" strokeWidth={2.5} dot={{ r: 3.5, fill: '#ffffff', stroke: '#363636', strokeWidth: 2 }} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+        <p className={footnoteClass}>Current marginal rates remain low relative to the past century of U.S. tax history.</p>
       </div>
     );
   }
@@ -244,21 +267,23 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { loss: 50, recovery: 100 },
     ];
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl my-12 border border-slate-100 dark:border-slate-800">
-        <h4 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">The Brutal Math of Market Losses</h4>
-        <ResponsiveContainer width="100%" height="80%">
-          <BarChart data={data} layout="vertical" margin={{ top: 10, right: 20, left: 20, bottom: 25 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
-            <XAxis type="number" label={{ value: 'Percentage (%)', position: 'insideBottom', offset: -10 }} />
-            <YAxis width={90} dataKey="loss" type="category" tickFormatter={(val) => `${val}%`} label={{ value: 'Market Loss (%)', angle: -90, position: 'insideLeft', offset: 10 }} />
-            <Tooltip 
-              contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-              formatter={(value) => [`${value}%`, 'Gain Needed to Recover']}
-            />
-            <Bar dataKey="recovery" name="Gain Needed to Break Even" fill="#ef4444" radius={[0, 4, 4, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
-        <p className="text-sm text-slate-500 mt-4 italic text-center">A 50% loss requires a 100% gain just to get back to zero. IUL's 0% floor prevents this math.</p>
+      <div className={cardClass}>
+        <h4 className={titleClass}>The Asymmetric Math of Market Losses</h4>
+        <div className="h-[290px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={data} layout="vertical" margin={{ top: 10, right: 20, left: 16, bottom: 22 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
+              <XAxis type="number" tick={{ fontSize: 12, fill: '#64748b' }} label={{ value: 'Gain Needed to Break Even (%)', position: 'insideBottom', offset: -12, fontSize: 12, fill: '#64748b' }} />
+              <YAxis width={82} dataKey="loss" type="category" tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={(val) => `-${val}%`} label={{ value: 'Market Loss', angle: -90, position: 'insideLeft', offset: 6, fontSize: 12, fill: '#64748b' }} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(value) => [`+${value}%`, 'Gain Needed to Recover']}
+              />
+              <Bar dataKey="recovery" name="Gain Needed to Break Even" fill="#dc2626" radius={[0, 3, 3, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <p className={footnoteClass}>A 50% loss requires a 100% gain just to get back to zero. An IUL's 0% index floor prevents negative index crediting years.</p>
       </div>
     );
   }
@@ -302,21 +327,23 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { year: '2024', value: 5000 },
     ];
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl my-12 border border-slate-100 dark:border-slate-800">
-        <h4 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">Historical S&P 500 Price Index</h4>
-        <ResponsiveContainer width="100%" height="80%">
-          <LineChart data={data} margin={{ top: 10, right: 10, left: 15, bottom: 25 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="year" minTickGap={30} label={{ value: 'Year', position: 'insideBottom', offset: -10 }} />
-            <YAxis width={60} tickFormatter={(val) => Math.round(val).toLocaleString()} label={{ value: 'Index Value', angle: -90, position: 'insideLeft', offset: 10 }} />
-            <Tooltip 
-              contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-              formatter={(value) => [Math.round(Number(value)).toLocaleString(), 'Index Value']}
-            />
-            <Line type="linear" dataKey="value" stroke="#3b82f6" strokeWidth={2} dot={false} activeDot={{ r: 6 }} />
-          </LineChart>
-        </ResponsiveContainer>
-        <p className="text-sm text-slate-500 mt-4 italic text-center">Historical performance shows long periods of upward movement, but with deep valleys along the way.</p>
+      <div className={cardClass}>
+        <h4 className={titleClass}>Historical S&P 500 Price Index</h4>
+        <div className="h-[290px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={data} margin={{ top: 10, right: 12, left: 10, bottom: 22 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="year" minTickGap={30} tick={{ fontSize: 12, fill: '#64748b' }} label={{ value: 'Year', position: 'insideBottom', offset: -12, fontSize: 12, fill: '#64748b' }} />
+              <YAxis width={60} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={(val) => Math.round(val).toLocaleString()} label={{ value: 'Index Value', angle: -90, position: 'insideLeft', offset: 6, fontSize: 12, fill: '#64748b' }} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(value) => [Math.round(Number(value)).toLocaleString(), 'Index Value']}
+              />
+              <Line type="linear" dataKey="value" stroke="#363636" strokeWidth={2} dot={false} activeDot={{ r: 5, fill: '#6d9b4c' }} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+        <p className={footnoteClass}>Long-term upward movement punctuated by sharp drawdowns—yet the index has never stayed flat or negative for more than three consecutive years.</p>
       </div>
     );
   }
@@ -342,51 +369,55 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { year: '2022', rate: 2.95 }, { year: '2023', rate: 3.96 }, { year: '2024', rate: 4.20 }
     ];
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl my-12 border border-slate-100 dark:border-slate-800">
-        <h4 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">10-Year Treasury Yield (Last 50 Years)</h4>
-        <ResponsiveContainer width="100%" height="80%">
-          <LineChart data={data} margin={{ top: 10, right: 10, left: 15, bottom: 25 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="year" minTickGap={30} label={{ value: 'Year', position: 'insideBottom', offset: -10 }} />
-            <YAxis width={60} tickFormatter={(val) => `${val}%`} label={{ value: 'Interest Rate (%)', angle: -90, position: 'insideLeft', offset: 10 }} />
-            <Tooltip 
-              contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-              formatter={(value) => [`${value}%`, 'Yield']}
-            />
-            <Line type="linear" dataKey="rate" stroke="#10b981" strokeWidth={2} dot={false} activeDot={{ r: 6 }} />
-          </LineChart>
-        </ResponsiveContainer>
-        <p className="text-sm text-slate-500 mt-4 italic text-center">Interest rates experienced a 40-year multi-generational decline to near-zero levels.</p>
+      <div className={cardClass}>
+        <h4 className={titleClass}>10-Year U.S. Treasury Yield (Last 50 Years)</h4>
+        <div className="h-[290px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={data} margin={{ top: 10, right: 12, left: 10, bottom: 22 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="year" minTickGap={30} tick={{ fontSize: 12, fill: '#64748b' }} label={{ value: 'Year', position: 'insideBottom', offset: -12, fontSize: 12, fill: '#64748b' }} />
+              <YAxis width={60} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={(val) => `${val}%`} label={{ value: 'Yield (%)', angle: -90, position: 'insideLeft', offset: 6, fontSize: 12, fill: '#64748b' }} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(value) => [`${value}%`, 'Yield']}
+              />
+              <Line type="linear" dataKey="rate" stroke="#6d9b4c" strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+        <p className={footnoteClass}>Even across a 40-year multi-generational decline in interest rates, yields never stayed at zero.</p>
       </div>
     );
   }
 
   if (type === 'iul-bucket') {
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-8 rounded-3xl my-12 border border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center">
-        <h4 className="text-lg font-bold mb-8 text-slate-900 dark:text-white">The IUL "Bucket Strategy"</h4>
-        <div className="relative w-48 h-64 border-4 border-slate-300 dark:border-slate-600 border-t-0 rounded-b-3xl overflow-hidden bg-white/50 dark:bg-slate-900/50">
-          {/* Water/Cash */}
-          <motion.div 
-            initial={{ height: 0 }}
-            animate={{ height: '80%' }}
-            transition={{ duration: 2, repeat: Infinity, repeatType: 'reverse' }}
-            className="absolute bottom-0 w-full bg-primary/40 flex flex-col items-center justify-center"
-          >
-            <span className="text-primary font-bold text-sm">CASH VALUE</span>
-          </motion.div>
-          {/* Spigot */}
-          <div className="absolute -right-4 bottom-8 w-8 h-4 bg-slate-400 rounded-full" />
-          <motion.div 
-            animate={{ opacity: [0, 1, 0] }}
-            transition={{ duration: 1, repeat: Infinity }}
-            className="absolute -right-6 bottom-4 w-1 h-8 bg-blue-400/50 rounded-full"
-          />
-          <div className="absolute -right-20 bottom-8 text-[10px] font-bold text-slate-400">INSURANCE COSTS<br/>(The Spigot)</div>
+      <div className={`${cardClass} flex flex-col items-center justify-center`}>
+        <h4 className={`${titleClass} self-start w-full`}>The IUL "Bucket Strategy"</h4>
+        <div className="py-6 flex items-center justify-center">
+          <div className="relative w-44 h-56 border-2 border-slate-300 dark:border-slate-600 border-t-0 rounded-b-lg overflow-hidden bg-slate-50 dark:bg-slate-900/50">
+            {/* Water/Cash */}
+            <motion.div
+              initial={{ height: 0 }}
+              animate={{ height: '80%' }}
+              transition={{ duration: 2, repeat: Infinity, repeatType: 'reverse' }}
+              className="absolute bottom-0 w-full bg-primary/30 border-t-2 border-primary flex flex-col items-center justify-center"
+            >
+              <span className="text-[#4A6F3C] dark:text-primary font-bold text-xs tracking-wider">CASH VALUE</span>
+            </motion.div>
+            {/* Spigot */}
+            <div className="absolute -right-4 bottom-8 w-8 h-3.5 bg-slate-400 rounded-sm" />
+            <motion.div
+              animate={{ opacity: [0, 1, 0] }}
+              transition={{ duration: 1, repeat: Infinity }}
+              className="absolute -right-6 bottom-4 w-1 h-7 bg-slate-400/60 rounded-full"
+            />
+            <div className="absolute -right-24 bottom-7 text-[10px] font-bold text-slate-500 leading-tight">INSURANCE COSTS<br/>(The Spigot)</div>
+          </div>
         </div>
-        <div className="mt-8 text-center text-sm text-slate-500 italic max-w-md">
-          We maximize the "water" (premium) and minimize the "spigot" (insurance costs) to create the most efficient wealth vehicle.
-        </div>
+        <p className={`${footnoteClass} w-full`}>
+          Maximize the "water" (premium) up to IRS limits while minimizing the "spigot" (insurance costs) through the lowest allowable death benefit.
+        </p>
       </div>
     );
   }
@@ -405,13 +436,13 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { year: 10, premium: "0", rate: "6.86%", accum: "1,916,597", deathBenefit: "3,649,596" },
     ];
     return (
-      <div className="my-12 overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="bg-slate-800 text-white p-4 text-center font-bold">
+      <div className="my-9 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <div className="bg-[#363636] text-white px-5 py-3 text-sm font-bold tracking-tight">
           Illustrated Policy Performance
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800">
+          <table className="w-full text-sm text-left tabular-nums">
+            <thead className="bg-slate-50 dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider">
               <tr>
                 <th className="py-3 px-4">Year</th>
                 <th className="py-3 px-4">Premium Paid</th>
@@ -420,24 +451,24 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
                 <th className="py-3 px-4">Death Benefit</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
               {data.map((row) => (
-                <tr key={row.year} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                  <td className="py-3 px-4 font-medium">{row.year}</td>
-                  <td className="py-3 px-4">${row.premium}</td>
-                  <td className="py-3 px-4">{row.rate}</td>
-                  <td className="py-3 px-4">${row.accum}</td>
-                  <td className="py-3 px-4">${row.deathBenefit}</td>
+                <tr key={row.year} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">
+                  <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">{row.year}</td>
+                  <td className="py-2.5 px-4">${row.premium}</td>
+                  <td className="py-2.5 px-4">{row.rate}</td>
+                  <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-white">${row.accum}</td>
+                  <td className="py-2.5 px-4">${row.deathBenefit}</td>
                 </tr>
               ))}
             </tbody>
-            <tfoot className="bg-[#FFFDE7] dark:bg-yellow-900/20 font-bold border-t-2 border-slate-200 dark:border-slate-800">
+            <tfoot className="bg-[#f8f9fa] dark:bg-slate-800/60 font-bold border-t border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white">
               <tr>
-                <td className="py-4 px-4">Tot:</td>
-                <td className="py-4 px-4">$1,590,561</td>
-                <td className="py-4 px-4">6.86%</td>
-                <td className="py-4 px-4"></td>
-                <td className="py-4 px-4"></td>
+                <td className="py-3 px-4">Total</td>
+                <td className="py-3 px-4">$1,590,561</td>
+                <td className="py-3 px-4">6.86%</td>
+                <td className="py-3 px-4"></td>
+                <td className="py-3 px-4"></td>
               </tr>
             </tfoot>
           </table>
@@ -452,23 +483,25 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { name: 'Year 20', commission: 181060, correct: 74921 },
     ];
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl my-12 border border-slate-100 dark:border-slate-800">
-        <h4 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">Cumulative Internal Expenses: Commission vs. Correct Design</h4>
-        <ResponsiveContainer width="100%" height="80%">
-          <BarChart data={data} margin={{ top: 10, right: 10, left: 20, bottom: 15 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="name" />
-            <YAxis width={80} tickFormatter={formatCurrencyCompact} label={{ value: 'Total Expenses ($)', angle: -90, position: 'insideLeft', offset: 10 }} />
-            <Tooltip 
-              contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-              formatter={(value) => [`$${value.toLocaleString()}`, '']}
-            />
-            <Legend verticalAlign="top" height={36}/>
-            <Bar dataKey="commission" name="Commission-Driven Design" fill="#ef4444" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="correct" name="Correct (Max-Efficient) Design" fill="#10b981" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
-        <p className="text-sm text-slate-500 mt-4 italic text-center">Correct design reduces fee drag by over 50%, allowing more cash to compound.</p>
+      <div className={cardClass}>
+        <h4 className={titleClass}>Cumulative Internal Expenses: Commission vs. Correct Design</h4>
+        <div className="h-[300px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={data} margin={{ top: 6, right: 10, left: 16, bottom: 10 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748b' }} />
+              <YAxis width={72} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={formatCurrencyCompact} label={{ value: 'Total Expenses ($)', angle: -90, position: 'insideLeft', offset: 6, fontSize: 12, fill: '#64748b' }} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(value) => [`$${Number(value).toLocaleString()}`, '']}
+              />
+              <Legend verticalAlign="top" height={34} wrapperStyle={{ fontSize: '12px' }} />
+              <Bar dataKey="commission" name="Commission-Driven Design" fill="#dc2626" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="correct" name="Correct (Max-Efficient) Design" fill="#6d9b4c" radius={[2, 2, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <p className={footnoteClass}>Correct max-efficient policy design cuts cumulative fee drag by over 50%, keeping more dollars compounding inside the policy.</p>
       </div>
     );
   }
@@ -482,33 +515,35 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { year: 20, commission: 676557, correct: 834678 },
     ];
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl my-12 border border-slate-100 dark:border-slate-800">
-        <h4 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">Account Value Growth: The Cost of Improper Design</h4>
-        <ResponsiveContainer width="100%" height="80%">
-          <AreaChart data={data} margin={{ top: 10, right: 15, left: 20, bottom: 25 }}>
-            <defs>
-              <linearGradient id="colorCorrect" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
-                <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
-              </linearGradient>
-              <linearGradient id="colorCommission" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#ef4444" stopOpacity={0.1}/>
-                <stop offset="95%" stopColor="#ef4444" stopOpacity={0}/>
-              </linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="year" label={{ value: 'Policy Year', position: 'insideBottom', offset: -10 }} />
-            <YAxis width={80} tickFormatter={formatCurrencyCompact} label={{ value: 'Account Value ($)', angle: -90, position: 'insideLeft', offset: 10 }} />
-            <Tooltip 
-              contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-              formatter={(value) => [`$${value.toLocaleString()}`, '']}
-            />
-            <Legend verticalAlign="top" height={36}/>
-            <Area type="monotone" dataKey="correct" name="Correct Design" stroke="#10b981" fillOpacity={1} fill="url(#colorCorrect)" strokeWidth={3} />
-            <Area type="monotone" dataKey="commission" name="Commission Design" stroke="#ef4444" fillOpacity={1} fill="url(#colorCommission)" strokeWidth={3} />
-          </AreaChart>
-        </ResponsiveContainer>
-        <p className="text-sm text-slate-500 mt-4 italic text-center">Correct design results in $158k+ more wealth over 20 years despite lower premiums.</p>
+      <div className={cardClass}>
+        <h4 className={titleClass}>Account Value Growth: The Cost of Improper Design</h4>
+        <div className="h-[300px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={data} margin={{ top: 6, right: 15, left: 16, bottom: 22 }}>
+              <defs>
+                <linearGradient id="colorCorrect" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#6d9b4c" stopOpacity={0.22}/>
+                  <stop offset="95%" stopColor="#6d9b4c" stopOpacity={0}/>
+                </linearGradient>
+                <linearGradient id="colorCommission" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#dc2626" stopOpacity={0.08}/>
+                  <stop offset="95%" stopColor="#dc2626" stopOpacity={0}/>
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#64748b' }} label={{ value: 'Policy Year', position: 'insideBottom', offset: -12, fontSize: 12, fill: '#64748b' }} />
+              <YAxis width={72} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={formatCurrencyCompact} label={{ value: 'Account Value ($)', angle: -90, position: 'insideLeft', offset: 6, fontSize: 12, fill: '#64748b' }} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(value) => [`$${Number(value).toLocaleString()}`, '']}
+              />
+              <Legend verticalAlign="top" height={34} wrapperStyle={{ fontSize: '12px' }} />
+              <Area type="monotone" dataKey="correct" name="Correct Design" stroke="#6d9b4c" fillOpacity={1} fill="url(#colorCorrect)" strokeWidth={2.5} />
+              <Area type="monotone" dataKey="commission" name="Commission Design" stroke="#dc2626" fillOpacity={1} fill="url(#colorCommission)" strokeWidth={2} strokeDasharray="4 4" />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+        <p className={footnoteClass}>Proper policy architecture produces $158k+ more cash value over 20 years despite lower total out-of-pocket premiums.</p>
       </div>
     );
   }
@@ -536,29 +571,31 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { year: 2026, actual: 482947, illustrated: 455641 },
     ];
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl my-12 border border-slate-100 dark:border-slate-800">
-        <h4 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">Actual Performance vs. Original 2008 Illustration</h4>
-        <ResponsiveContainer width="100%" height="80%">
-          <AreaChart data={data} margin={{ top: 10, right: 15, left: 20, bottom: 20 }}>
-            <defs>
-              <linearGradient id="colorActual" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3}/>
-                <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
-              </linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="year" />
-            <YAxis width={80} tickFormatter={formatCurrencyCompact} label={{ value: 'Cash Value ($)', angle: -90, position: 'insideLeft', offset: 10 }} />
-            <Tooltip 
-              contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-              formatter={(value) => [`$${value.toLocaleString()}`, '']}
-            />
-            <Legend verticalAlign="top" height={36}/>
-            <Area type="monotone" dataKey="actual" name="Actual Cash Value" stroke="#3b82f6" fillOpacity={1} fill="url(#colorActual)" strokeWidth={3} />
-            <Area type="monotone" dataKey="illustrated" name="Original Illustration (5.95%)" stroke="#94a3b8" fillOpacity={0} strokeDasharray="5 5" strokeWidth={2} />
-          </AreaChart>
-        </ResponsiveContainer>
-        <p className="text-sm text-slate-500 mt-4 italic text-center">Despite starting with two 0% years during the 2008 crash, the policy surged ahead of projections by year three.</p>
+      <div className={cardClass}>
+        <h4 className={titleClass}>Actual Performance vs. Original 2008 Illustration</h4>
+        <div className="h-[300px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={data} margin={{ top: 6, right: 15, left: 16, bottom: 16 }}>
+              <defs>
+                <linearGradient id="colorActual" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#6d9b4c" stopOpacity={0.22}/>
+                  <stop offset="95%" stopColor="#6d9b4c" stopOpacity={0}/>
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#64748b' }} />
+              <YAxis width={72} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={formatCurrencyCompact} label={{ value: 'Cash Value ($)', angle: -90, position: 'insideLeft', offset: 6, fontSize: 12, fill: '#64748b' }} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(value) => [`$${Number(value).toLocaleString()}`, '']}
+              />
+              <Legend verticalAlign="top" height={34} wrapperStyle={{ fontSize: '12px' }} />
+              <Area type="monotone" dataKey="actual" name="Actual Cash Value" stroke="#6d9b4c" fillOpacity={1} fill="url(#colorActual)" strokeWidth={2.5} />
+              <Area type="monotone" dataKey="illustrated" name="Original Illustration (5.95%)" stroke="#64748b" fillOpacity={0} strokeDasharray="5 5" strokeWidth={2} />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+        <p className={footnoteClass}>Despite starting with two consecutive 0% years during the 2008 crash, actual cash value moved ahead of projections by year three.</p>
       </div>
     );
   }
@@ -586,25 +623,27 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       { year: '26', rate: 8.94 },
     ];
     return (
-      <div className="h-[400px] w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl my-12 border border-slate-100 dark:border-slate-800">
-        <h4 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">Annual Index Interest Credits (2008-2026)</h4>
-        <ResponsiveContainer width="100%" height="80%">
-          <BarChart data={data} margin={{ top: 10, right: 10, left: 15, bottom: 15 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="year" />
-            <YAxis width={65} tickFormatter={(val) => `${val}%`} label={{ value: 'Interest Credit (%)', angle: -90, position: 'insideLeft', offset: 10 }} />
-            <Tooltip 
-              contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-              formatter={(value) => [`${value}%`, 'Interest Credit']}
-            />
-            <Bar dataKey="rate" fill="#3b82f6" radius={[4, 4, 0, 0]}>
-              {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.rate === 0 ? '#ef4444' : '#3b82f6'} />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-        <p className="text-sm text-slate-500 mt-4 italic text-center">Six years of 0% returns (in red) were completely offset by high growth years, with no loss of principal.</p>
+      <div className={cardClass}>
+        <h4 className={titleClass}>Annual Index Interest Credits (2008–2026)</h4>
+        <div className="h-[290px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 10 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="year" tick={{ fontSize: 11, fill: '#64748b' }} />
+              <YAxis width={60} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={(val) => `${val}%`} label={{ value: 'Interest Credit (%)', angle: -90, position: 'insideLeft', offset: 6, fontSize: 12, fill: '#64748b' }} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(value) => [`${value}%`, 'Interest Credit']}
+              />
+              <Bar dataKey="rate" fill="#6d9b4c" radius={[2, 2, 0, 0]}>
+                {data.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={entry.rate === 0 ? '#dc2626' : '#6d9b4c'} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <p className={footnoteClass}>Six years of 0% index credits were offset by strong positive years—without ever losing prior gains to market drawdowns.</p>
       </div>
     );
   }
@@ -659,6 +698,7 @@ interface EducationItem {
   content: string;
   videoUrl?: string;
   audioUrl?: string;
+  keyPoints?: string[];
 }
 
 const EDUCATION_CONTENT: EducationItem[] = [
@@ -671,6 +711,11 @@ const EDUCATION_CONTENT: EducationItem[] = [
     category: 'Basics',
     image: 'https://picsum.photos/seed/evolution-tech/800/600',
     audioUrl: '/audio/the-evolution-of-indexed-universal-life-kevin-nuber.mp3',
+    keyPoints: [
+      "Why term insurance becomes unaffordable at older ages and rarely pays a claim.",
+      "How Whole Life, UL, and VUL each solved one problem while introducing another.",
+      "How an IUL pairs upside market participation with a guaranteed 0% index floor."
+    ],
     content: `
 ## The Evolution of Indexed Universal Life - From Term Insurance to IUL
 
@@ -757,6 +802,11 @@ We don't drive 1990s minivans on road trips anymore, and we shouldn't rely on ou
     category: 'Strategy',
     image: 'https://picsum.photos/seed/financial-fortress/800/600',
     audioUrl: '/audio/why-iul-the-ultimate-financial-fortress-kevin-nuber.mp3',
+    keyPoints: [
+      "How mortality risk, tax risk, and market risk threaten traditional retirement accounts.",
+      "Why an immediate tax-free death benefit and living benefits protect your family from day one.",
+      "How IUL combines uncapped tax-advantaged growth with a 0% downside market floor."
+    ],
     content: `
 ## Why IUL? - The Ultimate Financial Fortress
 
@@ -826,6 +876,11 @@ No single product available today can solve these three risks: **Mortality, Tax 
     category: 'Advanced',
     image: 'https://picsum.photos/seed/max-funded/800/600',
     audioUrl: '/audio/what-is-a-maximum-funded-iul-kevin-nuber-chunked-normalized.m4a',
+    keyPoints: [
+      "How buying the minimum IRS-allowed death benefit minimizes internal insurance costs.",
+      "How TEFRA (1982), DEFRA (1984), and TAMRA (1988) set funding corridors and the 7-Pay Test.",
+      "How the Bucket Strategy funds a policy up to the MEC line without losing tax advantages."
+    ],
     content: `
 ## What is a Maximum Funded IUL?
 
@@ -884,6 +939,11 @@ By buying the least amount of death benefit legally required and paying the maxi
     duration: '12 min read',
     category: 'Advanced',
     image: 'https://picsum.photos/seed/math-finance/800/600',
+    keyPoints: [
+      "How Guideline Single Premium (GSP) caps your total day-one lump-sum capacity.",
+      "How Guideline Level Premium (GLP) sets the long-term cumulative funding pace.",
+      "How the TAMRA 7-Pay Premium acts as an annual speed limit to avoid MEC penalties."
+    ],
     content: `
 ## Decoding the IRS Speed Limits: The Math Behind Maximum Funded IULs
 
@@ -967,6 +1027,11 @@ The result? The life insurance costs dragging on the policy are completely minim
     category: 'Advanced',
     image: 'https://picsum.photos/seed/financial-architecture/800/600',
     audioUrl: '/audio/building-an-iul-the-correct-way-kevin-nuber.mp3',
+    keyPoints: [
+      "Side-by-side 5-year and 20-year math comparing commission-driven vs. max-efficient design.",
+      "How squeezing the initial death benefit cuts internal policy expenses by more than half.",
+      "Why paying less total premium in a properly designed policy can yield $158k+ more cash value."
+    ],
     content: `
 ## Building an IUL the Correct Way vs. the Commission Way
 
@@ -1066,6 +1131,11 @@ const NEW_ARTICLE: EducationItem = {
   duration: '12 min read',
   category: 'Case Study',
   image: 'https://picsum.photos/seed/iul-proof/800/600',
+  keyPoints: [
+    "Real 19-year tracking of an in-force IUL policy issued in 2008 right before the Great Recession.",
+    "How the 0% floor protected principal during six zero-credit years without losing prior gains.",
+    "Why low internal COIs let strong rebound years push actual cash value ahead of illustration."
+  ],
   content: `
 ## Proof IUL Works: A 19-Year-Old IUL Policy
 
@@ -1130,6 +1200,11 @@ const IUL_GUARANTEES_ARTICLE: EducationItem = {
   category: 'Misconceptions',
   image: '/picture/1782708948709.jpeg',
   audioUrl: '/audio/iul-guarantees-are-misleading-kevin-nuber.mp3',
+  keyPoints: [
+    "Why the 'Guaranteed' ledger is a regulatory worst-case stress test, not a projected outcome.",
+    "What the COVID-19 pandemic proved about carrier mortality charges and CSO table maximums.",
+    "Why hitting both maximum COIs and 0% returns forever is statistically near impossible."
+  ],
   content: `
 ## IUL Guarantees are Misleading
 
@@ -1239,6 +1314,11 @@ const AVERAGE_RETURN_ARTICLE: EducationItem = {
   category: 'Misconceptions',
   image: '/picture/image2.png',
   audioUrl: '/audio/illustrating-an-iul-at-an-average-return-isnt-good-enough-kevin-nuber.mp3',
+  keyPoints: [
+    "Why illustrating at a historical average return implies a 50/50 coin-flip probability.",
+    "How AG 49-A look-back windows produce narrow single-average illustration rates.",
+    "How rolling-period backtesting establishes 80%, 90%, and 100% historical confidence benchmarks."
+  ],
   content: `
 ## Illustrating an IUL at an Average Return Isn't Good Enough
 
@@ -1297,6 +1377,11 @@ const HEDGING_ARTICLE: EducationItem = {
   category: 'Advanced',
   image: '/picture/maxresdefault (1).webp',
   videoUrl: 'https://www.youtube.com/embed/8tuBc6dCJJg',
+  keyPoints: [
+    "How carriers split premiums into a ~95% bond portfolio (0% floor) and a ~5% option budget.",
+    "How packaged call spreads hedge down, moderate, and bull market scenarios without gambling.",
+    "Why bond yields and option volatility—not carrier profit-taking—drive cap rate changes."
+  ],
   content: `
 ## The Mechanics of IUL Hedging
 
@@ -2798,130 +2883,263 @@ export default function App() {
       return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
     };
 
+    const progressPct = audioDuration > 0 ? Math.min(100, (currentTime / audioDuration) * 100) : 0;
+
     return (
-      <div className="w-full my-6 p-5 md:p-6 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-700/60 rounded-2xl md:rounded-3xl shadow-xl text-white relative overflow-hidden group text-left">
+      <div className="w-full max-w-[680px] text-left">
         <audio ref={audioRef} src={primaryAudioPath} preload="metadata" />
-        
-        {/* Background Subtle Glow */}
-        <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="flex flex-col gap-4 relative z-10">
-          {/* Header Label */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-primary">
-              <span className="p-1.5 rounded-lg bg-primary/20 text-primary border border-primary/30 flex items-center justify-center">
-                <Headphones size={15} />
-              </span>
-              <span>Listen to Article</span>
-              {isPlaying && (
-                <span className="flex items-end gap-0.5 ml-2 h-4">
-                  <span className="w-1 bg-primary rounded-full animate-[bounce_1s_infinite_100ms] h-2" />
-                  <span className="w-1 bg-primary rounded-full animate-[bounce_1s_infinite_300ms] h-4" />
-                  <span className="w-1 bg-primary rounded-full animate-[bounce_1s_infinite_200ms] h-3" />
-                </span>
-              )}
-            </div>
-            <div className="text-xs text-slate-400 font-medium flex items-center gap-1.5">
-              <Clock size={13} className="text-slate-500" />
-              <span>{duration || "Audio Transcript"}</span>
-            </div>
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg">
+          {/* Play / Pause */}
+          <button
+            type="button"
+            onClick={togglePlay}
+            className="w-8 h-8 rounded bg-[#4A6F3C] hover:bg-[#3d5d31] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+            title={isPlaying ? "Pause audio" : "Play audio narration"}
+            aria-label={isPlaying ? "Pause audio" : "Play audio"}
+          >
+            {isPlaying ? <Pause size={14} className="fill-current" /> : <Play size={14} className="fill-current ml-0.5" />}
+          </button>
+
+          {/* Rewind / Forward */}
+          <div className="flex items-center gap-0.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => skipTime(-10)}
+              title="Rewind 10 seconds"
+              className="px-1.5 py-1 text-[11px] font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors cursor-pointer tabular-nums"
+            >
+              -10s
+            </button>
+            <button
+              type="button"
+              onClick={() => skipTime(10)}
+              title="Forward 10 seconds"
+              className="px-1.5 py-1 text-[11px] font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors cursor-pointer tabular-nums"
+            >
+              +10s
+            </button>
           </div>
 
-          {/* Audio Player Controls & Progress Slider */}
-          <div className="flex flex-col md:flex-row md:items-center gap-4">
-            {/* Main Playback Buttons */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => skipTime(-10)}
-                title="Rewind 10 seconds"
-                className="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-full transition-all cursor-pointer"
-              >
-                <RotateCcw size={18} />
-              </button>
-
-              <button
-                onClick={togglePlay}
-                className="w-12 h-12 rounded-full bg-primary hover:bg-primary-dark text-white flex items-center justify-center transition-all shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
-                title={isPlaying ? "Pause audio" : "Play audio transcript"}
-              >
-                {isPlaying ? <Pause size={22} className="fill-current" /> : <Play size={22} className="fill-current ml-0.5" />}
-              </button>
-
-              <button
-                onClick={() => skipTime(10)}
-                title="Forward 10 seconds"
-                className="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-full transition-all cursor-pointer"
-              >
-                <RotateCw size={18} />
-              </button>
-            </div>
-
-            {/* Progress bar + time display */}
-            <div className="flex-grow flex items-center gap-3">
-              <span className="text-xs font-mono text-slate-300 w-10 text-right shrink-0">
-                {formatTime(currentTime)}
-              </span>
-
-              <div className="flex-grow relative flex items-center">
-                <input
-                  type="range"
-                  min={0}
-                  max={audioDuration || 100}
-                  value={currentTime}
-                  onChange={handleSeek}
-                  className="w-full h-2 bg-slate-700/80 rounded-lg appearance-none cursor-pointer accent-primary hover:accent-primary-light transition-all"
-                />
-              </div>
-
-              <span className="text-xs font-mono text-slate-400 w-10 shrink-0">
-                {formatTime(audioDuration)}
-              </span>
-            </div>
-
-            {/* Speed & Volume */}
-            <div className="flex items-center gap-2 self-end md:self-auto shrink-0">
-              <button
-                onClick={changePlaybackRate}
-                className="px-2.5 py-1 text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 rounded-lg transition-all cursor-pointer border border-white/10"
-                title="Change Playback Speed"
-              >
-                {playbackRate}x
-              </button>
-
-              <button
-                onClick={toggleMute}
-                className="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-full transition-all cursor-pointer"
-                title={isMuted ? "Unmute" : "Mute"}
-              >
-                {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-              </button>
-            </div>
+          {/* Listen Label */}
+          <div className="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-white whitespace-nowrap shrink-0">
+            <Headphones size={14} className="text-[#4A6F3C] dark:text-primary" />
+            <span>Listen</span>
           </div>
 
-          {hasError && (
-            <div className="text-xs text-amber-300/90 bg-amber-950/40 border border-amber-800/50 p-3 rounded-xl mt-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-              <div>
-                <span className="font-bold text-amber-200">Ready for your MP3 audio file: </span>
-                Place your audio file in <code className="bg-black/40 px-1.5 py-0.5 rounded text-amber-200 font-mono">/public/audio/article.mp3</code> (or <code className="bg-black/40 px-1.5 py-0.5 rounded text-amber-200 font-mono">public/{primaryAudioPath.replace(/^\//, '')}</code>)
-              </div>
-            </div>
-          )}
+          {/* Scrubber + Time */}
+          <div className="flex-1 flex items-center gap-2.5 min-w-[140px]">
+            <input
+              type="range"
+              min={0}
+              max={audioDuration || 100}
+              value={currentTime}
+              onChange={handleSeek}
+              aria-label={`Seek ${title}`}
+              style={{
+                background: `linear-gradient(to right, #4A6F3C ${progressPct}%, #dbe2ea ${progressPct}%)`
+              }}
+              className="w-full h-1 rounded-sm appearance-none cursor-pointer accent-[#4A6F3C]"
+            />
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap shrink-0">
+              {formatTime(currentTime)} / {audioDuration > 0 ? formatTime(audioDuration) : (duration || '0:00')}
+            </span>
+          </div>
+
+          {/* Speed & Mute */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={changePlaybackRate}
+              className="px-2 py-1 text-[11px] font-bold tabular-nums bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+              title="Change playback speed"
+            >
+              {playbackRate}x
+            </button>
+            <button
+              type="button"
+              onClick={toggleMute}
+              className="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors cursor-pointer"
+              title={isMuted ? "Unmute" : "Mute"}
+              aria-label={isMuted ? "Unmute" : "Mute"}
+            >
+              {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+            </button>
+          </div>
         </div>
+
+        {hasError && (
+          <div className="text-xs text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 px-3 py-2 rounded-md mt-2">
+            Audio file unavailable for <code className="font-mono">{primaryAudioPath}</code>.
+          </div>
+        )}
       </div>
     );
   };
 
   const EducationPage = () => {
+    const selectedItem = EDUCATION_CONTENT.find(item => item.id === selectedEducationId);
+    const [readingProgress, setReadingProgress] = useState(0);
+    const [activeSectionId, setActiveSectionId] = useState<string>('article-intro');
+
+    const parsedArticle = useMemo(() => {
+      if (!selectedItem) return null;
+
+      type Block =
+        | { type: 'heading'; id: string; eyebrow?: string; title: string; subtitle?: string }
+        | { type: 'paragraph'; text: string; isLead?: boolean }
+        | { type: 'ul'; items: string[] }
+        | { type: 'ol'; items: string[] }
+        | { type: 'chart'; chartType: string }
+        | { type: 'image'; url: string; caption: string; size?: string; figNum: number };
+
+      const rawLines = selectedItem.content.split('\n');
+      const blocks: Block[] = [];
+      const toc: { id: string; label: string }[] = [{ id: 'article-intro', label: 'Overview' }];
+
+      let skippedLeadingH2 = false;
+      let headingIdx = 0;
+      let figCounter = 0;
+      let hasRenderedLead = false;
+
+      const parseHeadingEyebrow = (rawTitle: string): { eyebrow?: string; title: string; tocLabel: string } => {
+        const clean = rawTitle.trim();
+        const prefixMatch = clean.match(/^(Stage\s+\d+|Risk\s+#?\d+|Part\s+\d+|Phase\s+\d+|Scenario\s+[A-Z]|\d+)\s*[:.]\s*(.+)$/i);
+        if (prefixMatch) {
+          const prefix = prefixMatch[1].trim();
+          const rest = prefixMatch[2].trim();
+          const isPlainNum = /^\d+$/.test(prefix);
+          return {
+            eyebrow: isPlainNum ? `Section 0${prefix}`.replace('010', '10') : prefix.toUpperCase(),
+            title: rest,
+            tocLabel: isPlainNum ? `${prefix}. ${rest.replace(/\s*\([^)]*\)\s*$/, '')}` : `${prefix}: ${rest.replace(/\s*\([^)]*\)\s*$/, '')}`
+          };
+        }
+        return {
+          title: clean,
+          tocLabel: clean.replace(/\s*\([^)]*\)\s*$/, '')
+        };
+      };
+
+      for (let i = 0; i < rawLines.length; i++) {
+        const line = rawLines[i].trim();
+        if (!line) continue;
+
+        if (line.startsWith('## ')) {
+          if (!skippedLeadingH2 && blocks.length === 0) {
+            skippedLeadingH2 = true;
+            continue;
+          }
+          headingIdx += 1;
+          const id = `section-${headingIdx}`;
+          const parsed = parseHeadingEyebrow(line.slice(3));
+          toc.push({ id, label: parsed.tocLabel });
+          blocks.push({ type: 'heading', id, eyebrow: parsed.eyebrow, title: parsed.title });
+          continue;
+        }
+
+        if (line.startsWith('### ')) {
+          headingIdx += 1;
+          const id = `section-${headingIdx}`;
+          const parsed = parseHeadingEyebrow(line.slice(4));
+          let subtitle: string | undefined;
+          // Look ahead for a parenthetical subtitle line right beneath a ### heading
+          const nextLine = rawLines[i + 1]?.trim();
+          if (nextLine && nextLine.startsWith('(') && nextLine.endsWith(')') && nextLine.length < 110) {
+            subtitle = nextLine.slice(1, -1);
+            i += 1;
+          }
+          toc.push({ id, label: parsed.tocLabel });
+          blocks.push({ type: 'heading', id, eyebrow: parsed.eyebrow, title: parsed.title, subtitle });
+          continue;
+        }
+
+        if (line.startsWith('[chart:')) {
+          const chartType = line.match(/\[chart:(.*)\]/)?.[1]?.trim();
+          if (chartType) {
+            blocks.push({ type: 'chart', chartType });
+          }
+          continue;
+        }
+
+        if (line.startsWith('![image]')) {
+          const match = line.match(/\!\[image\]\((.*?)\|(.*?)(?:\|(.*?))?\)/);
+          if (match) {
+            figCounter += 1;
+            blocks.push({
+              type: 'image',
+              url: match[1].trim(),
+              caption: match[2].trim(),
+              size: match[3]?.trim(),
+              figNum: figCounter
+            });
+          }
+          continue;
+        }
+
+        if (line.startsWith('- ') || /^\*\s+/.test(line)) {
+          const itemText = line.startsWith('- ') ? line.slice(2).trim() : line.replace(/^\*\s+/, '').trim();
+          const last = blocks[blocks.length - 1];
+          if (last && last.type === 'ul') {
+            last.items.push(itemText);
+          } else {
+            blocks.push({ type: 'ul', items: [itemText] });
+          }
+          continue;
+        }
+
+        if (/^\d+\.\s+/.test(line)) {
+          const itemText = line.replace(/^\d+\.\s+/, '').trim();
+          const last = blocks[blocks.length - 1];
+          if (last && last.type === 'ol') {
+            last.items.push(itemText);
+          } else {
+            blocks.push({ type: 'ol', items: [itemText] });
+          }
+          continue;
+        }
+
+        const isLead = !hasRenderedLead && blocks.every(b => b.type !== 'heading');
+        if (isLead) hasRenderedLead = true;
+        blocks.push({ type: 'paragraph', text: line, isLead });
+      }
+
+      return { blocks, toc };
+    }, [selectedItem]);
+
     useEffect(() => {
       window.scrollTo(0, 0);
-    }, []);
+      setReadingProgress(0);
+      setActiveSectionId('article-intro');
+    }, [selectedEducationId]);
 
-    const selectedItem = EDUCATION_CONTENT.find(item => item.id === selectedEducationId);
+    useEffect(() => {
+      if (!selectedItem || !parsedArticle) return;
 
-    if (selectedItem) {
-      const renderContentWithLinks = (text: string) => {
-        const combinedRegex = /\[(.*?)\]\((.*?)\)|\*\*(.*?)\*\*/g;
-        const parts = [];
+      const handleScroll = () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        setReadingProgress(pct);
+
+        let current = parsedArticle.toc[0]?.id || 'article-intro';
+        for (const item of parsedArticle.toc) {
+          const el = document.getElementById(item.id);
+          if (el && el.getBoundingClientRect().top <= 160) {
+            current = item.id;
+          }
+        }
+        setActiveSectionId(current);
+      };
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+      return () => window.removeEventListener('scroll', handleScroll);
+    }, [selectedItem, parsedArticle]);
+
+    if (selectedItem && parsedArticle) {
+      const renderContentWithLinks = (text: string): React.ReactNode => {
+        const combinedRegex = /\[(.*?)\]\((.*?)\)|\*\*(.*?)\*\*|\*([^*]+?)\*/g;
+        const parts: React.ReactNode[] = [];
         let lastIndex = 0;
         let match;
 
@@ -2933,9 +3151,16 @@ export default function App() {
           if (match[3] !== undefined) {
             // Bold match
             parts.push(
-              <strong key={match.index} className="font-bold text-slate-900 dark:text-white">
+              <strong key={match.index} className="font-semibold text-slate-900 dark:text-white">
                 {match[3]}
               </strong>
+            );
+          } else if (match[4] !== undefined) {
+            // Italic match (recursively parse links/bold inside italics)
+            parts.push(
+              <em key={match.index} className="italic text-slate-700 dark:text-slate-300">
+                {renderContentWithLinks(match[4])}
+              </em>
             );
           } else {
             // Link match
@@ -2954,7 +3179,7 @@ export default function App() {
                     setSelectedStoryId(null);
                     window.scrollTo(0, 0);
                   }}
-                  className="text-primary hover:underline font-bold transition-all cursor-pointer inline"
+                  className="text-[#4A6F3C] dark:text-primary hover:underline font-semibold transition-colors cursor-pointer inline"
                 >
                   {linkText}
                 </button>
@@ -2970,7 +3195,7 @@ export default function App() {
                     setSelectedStoryId(null);
                     window.scrollTo(0, 0);
                   }}
-                  className="text-primary hover:underline font-bold transition-all cursor-pointer inline"
+                  className="text-[#4A6F3C] dark:text-primary hover:underline font-semibold transition-colors cursor-pointer inline"
                 >
                   {linkText}
                 </button>
@@ -2985,7 +3210,7 @@ export default function App() {
                     setSelectedEducationId(articleId);
                     window.scrollTo(0, 0);
                   }}
-                  className="text-primary hover:underline font-bold transition-all cursor-pointer inline"
+                  className="text-[#4A6F3C] dark:text-primary hover:underline font-semibold transition-colors cursor-pointer inline"
                 >
                   {linkText}
                 </button>
@@ -2997,7 +3222,7 @@ export default function App() {
                   href={linkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline font-bold transition-all"
+                  className="text-[#4A6F3C] dark:text-primary hover:underline font-semibold transition-colors"
                 >
                   {linkText}
                 </a>
@@ -3015,258 +3240,412 @@ export default function App() {
         return parts.length > 0 ? parts : text;
       };
 
+      const currentArticleIdx = EDUCATION_CONTENT.findIndex(item => item.id === selectedItem.id);
+      const prevArticle = currentArticleIdx > 0 ? EDUCATION_CONTENT[currentArticleIdx - 1] : null;
+      const nextArticle = currentArticleIdx >= 0 && currentArticleIdx < EDUCATION_CONTENT.length - 1 ? EDUCATION_CONTENT[currentArticleIdx + 1] : null;
+
+      const embedVideoUrl = selectedItem.videoUrl
+        ? selectedItem.videoUrl.startsWith('https://youtu.be/')
+          ? `https://www.youtube.com/embed/${selectedItem.videoUrl.split('youtu.be/')[1]?.split('?')[0]}`
+          : selectedItem.videoUrl.includes('watch?v=')
+          ? `https://www.youtube.com/embed/${selectedItem.videoUrl.split('watch?v=')[1]?.split('&')[0]}`
+          : selectedItem.videoUrl
+        : null;
+
+      const scrollToTocSection = (id: string) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
       return (
-        <div className="min-h-screen bg-white dark:bg-slate-950 pt-20">
-          {/* Article Hero */}
-          <section className="relative py-16 md:py-24 overflow-hidden border-b border-slate-800 bg-[#373737]">
-            {/* Background Elements */}
-            <div className="absolute inset-0 z-0">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#373737] via-[#2a2a2a] to-[#1a1a1a]" />
-              
-              {/* Subtle Grid Pattern */}
-              <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
-              
-              {/* Animated Glows */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full overflow-hidden">
-                <motion.div 
-                  animate={{ 
-                    scale: [1, 1.2, 1],
-                    opacity: [0.1, 0.2, 0.1] 
-                  }}
-                  transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-primary/20 rounded-full blur-[120px]" 
-                />
-                <motion.div 
-                  animate={{ 
-                    scale: [1.2, 1, 1.2],
-                    opacity: [0.05, 0.15, 0.05] 
-                  }}
-                  transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-accent/20 rounded-full blur-[120px]" 
-                />
-              </div>
-            </div>
+        <div className="min-h-screen bg-white dark:bg-slate-950">
+          {/* Thin Reading Progress Bar pinned right below sticky site header */}
+          <div className="fixed top-20 left-0 right-0 z-40 h-[2px] bg-transparent pointer-events-none">
+            <div
+              className="h-full bg-primary transition-[width] duration-75 ease-linear"
+              style={{ width: `${readingProgress}%` }}
+            />
+          </div>
 
-            <div className="max-w-4xl mx-auto px-6 relative z-10">
-              <motion.button 
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                onClick={() => setSelectedEducationId(null)}
-                className="flex items-center gap-2 text-slate-400 hover:text-white transition-all mb-10 group font-bold bg-white/5 hover:bg-white/10 px-4 py-2 rounded-full w-fit border border-white/10"
-              >
-                <ArrowRight size={18} className="rotate-180 group-hover:-translate-x-1 transition-transform" />
-                Back to Education
-              </motion.button>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-              >
-                <div className="flex items-center gap-4 mb-6">
-                  <span className="px-4 py-1.5 rounded-full bg-primary/20 text-primary text-xs font-bold uppercase tracking-widest border border-primary/20 backdrop-blur-sm">
+          {/* Option 3: Compact Light Masthead Band */}
+          <section className="bg-[#F8F9FA] dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 py-7 md:py-8">
+            <div className="max-w-[1120px] mx-auto px-6">
+              {/* Top Breadcrumb & Share Row */}
+              <div className="flex items-center justify-between gap-4 mb-5">
+                <div className="flex items-center gap-2 text-xs sm:text-[13px] text-slate-500 dark:text-slate-400">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEducationId(null)}
+                    className="inline-flex items-center gap-1.5 font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                  >
+                    <ArrowRight size={14} className="rotate-180" />
+                    <span>Education</span>
+                  </button>
+                  <span className="text-slate-300 dark:text-slate-600">/</span>
+                  <span className="px-2 py-0.5 rounded bg-[#EEF5E9] dark:bg-primary/15 text-[#4A6F3C] dark:text-primary border border-[#D5E6C8] dark:border-primary/30 text-[11px] font-bold uppercase tracking-wider">
                     {selectedItem.category}
                   </span>
-                  <span className="text-slate-600">•</span>
-                  <div className="flex items-center gap-1.5 text-slate-400 text-sm font-medium">
-                    <Clock size={16} className="text-primary/60" />
-                    <span>{selectedItem.duration}</span>
-                  </div>
                 </div>
 
-                <h1 className="text-4xl md:text-6xl font-bold mb-8 text-white leading-[1.15] tracking-tight">
-                  {selectedItem.title === "The Evolution of Indexed Universal Life" ? (
-                    <>
-                      The Evolution of <br />
-                      <span className="text-primary">Indexed Universal Life</span>
-                    </>
-                  ) : selectedItem.title === "Why IUL?" ? (
-                    <>
-                      Why <span className="text-primary">IUL?</span>
-                    </>
-                  ) : selectedItem.title === "What is a Maximum Funded IUL?" ? (
-                    <>
-                      What is a <br />
-                      <span className="text-primary">Maximum Funded IUL?</span>
-                    </>
-                  ) : selectedItem.title === "The Math Behind Maximum Funded IULs" ? (
-                    <>
-                      The Math Behind <br />
-                      <span className="text-primary">Maximum Funded IULs</span>
-                    </>
-                  ) : selectedItem.title === "Building an IUL the Correct Way" ? (
-                    <>
-                      Building an IUL the <br />
-                      <span className="text-primary">Correct Way</span>
-                    </>
-                  ) : selectedItem.title === "The Mechanics of IUL Hedging" ? (
-                    <>
-                      The Mechanics of <br />
-                      <span className="text-primary">IUL Hedging</span>
-                    </>
-                  ) : (
-                    selectedItem.title
-                  )}
-                </h1>
+                <CopyLinkButton
+                  nav="Education"
+                  educationId={selectedItem.id}
+                  className="!rounded !px-3 !py-1.5 !bg-white dark:!bg-slate-900 !border-slate-200 dark:!border-slate-700 !text-slate-700 dark:!text-slate-300 hover:!border-slate-300 hover:!text-slate-900 !shadow-none"
+                />
+              </div>
 
-                {/* Video Player in Hero Section */}
-                {selectedItem.videoUrl && (
-                  <div className="mt-8 mb-8 aspect-video w-full relative bg-black/60 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-white/15">
-                    <iframe 
-                      className="w-full h-full"
-                      src={selectedItem.videoUrl.startsWith('https://youtu.be/')
-                        ? `https://www.youtube.com/embed/${selectedItem.videoUrl.split('youtu.be/')[1]?.split('?')[0]}`
-                        : selectedItem.videoUrl.includes('watch?v=')
-                        ? `https://www.youtube.com/embed/${selectedItem.videoUrl.split('watch?v=')[1]?.split('&')[0]}`
-                        : selectedItem.videoUrl}
+              {/* Split Masthead Grid: Headline/Meta/Audio on left, In This Article on right */}
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,0.85fr)] gap-6 lg:gap-10 items-end">
+                <div className="min-w-0">
+                  <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-[1.16] tracking-tight mb-3">
+                    {selectedItem.title}
+                  </h1>
+                  <p className="text-base sm:text-[17px] text-slate-500 dark:text-slate-400 leading-relaxed max-w-[62ch] mb-4">
+                    {selectedItem.description}
+                  </p>
+
+                  {/* Compact Author & Reading Metadata */}
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-slate-500 dark:text-slate-400 mb-5">
+                    <span className="inline-flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
+                      <span className="w-6 h-6 rounded bg-slate-800 dark:bg-slate-700 text-white text-[11px] font-bold tracking-wide inline-flex items-center justify-center">
+                        KN
+                      </span>
+                      Kevin Nuber
+                    </span>
+                    <span className="text-slate-300 dark:text-slate-600">·</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock size={13} className="text-slate-400" />
+                      {selectedItem.duration}
+                    </span>
+                    {currentArticleIdx >= 0 && (
+                      <>
+                        <span className="text-slate-300 dark:text-slate-600">·</span>
+                        <span>Article {currentArticleIdx + 1} of {EDUCATION_CONTENT.length}</span>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Slim Single-Row Audio Player */}
+                  {selectedItem.type === 'article' && selectedItem.audioUrl && (
+                    <ArticleAudioPlayer
+                      audioUrl={selectedItem.audioUrl}
                       title={selectedItem.title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                    ></iframe>
-                  </div>
-                )}
-
-                <div className="flex items-center justify-between pt-6 border-t border-white/10">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent p-[2px]">
-                      <div className="w-full h-full rounded-full bg-[#373737] flex items-center justify-center text-white">
-                        <Info size={24} />
-                      </div>
-                    </div>
-                    <div>
-                      <div className="font-bold text-white">Kevin Nuber</div>
-                      <div className="text-xs text-slate-400 flex items-center gap-2">
-                        <span>Professional Advisor</span>
-                        <span className="w-1 h-1 rounded-full bg-slate-600" />
-                        <span>April 8, 2026</span>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="hidden md:flex items-center gap-3">
-                    <div className="text-right mr-4">
-                      <div className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-1">Share Article</div>
-                      <div className="flex gap-2">
-                        <CopyLinkButton 
-                          nav="Education" 
-                          educationId={selectedItem.id} 
-                          className="!bg-white/5 !border-white/10 !text-slate-400 hover:!text-white hover:!bg-white/10"
-                        />
-                      </div>
-                    </div>
-                  </div>
+                      duration={selectedItem.duration}
+                    />
+                  )}
                 </div>
 
-                {/* Listen to Article Audio Player (NYT Style) */}
-                {selectedItem.type === 'article' && selectedItem.audioUrl && (
-                  <div className="mt-8">
-                    <ArticleAudioPlayer 
-                      audioUrl={selectedItem.audioUrl} 
-                      title={selectedItem.title} 
-                      duration={selectedItem.duration} 
-                    />
-                  </div>
+                {/* Right Masthead Box: In This Article */}
+                {selectedItem.keyPoints && selectedItem.keyPoints.length > 0 && (
+                  <aside
+                    aria-label="In this article"
+                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5"
+                  >
+                    <div className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#4A6F3C] dark:text-primary mb-2.5">
+                      In This Article
+                    </div>
+                    <ul className="space-y-2">
+                      {selectedItem.keyPoints.map((point, idx) => (
+                        <li key={idx} className="text-[13px] leading-snug text-slate-700 dark:text-slate-300 pl-3.5 relative">
+                          <span className="absolute left-0 top-[7px] w-[5px] h-[5px] rounded-[1px] bg-primary" />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </aside>
                 )}
-              </motion.div>
+              </div>
             </div>
           </section>
 
-          <div className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="bg-white dark:bg-slate-900 rounded-[2.5rem] overflow-hidden"
-            >
-              {selectedItem.type === 'video' && !selectedItem.videoUrl && (
-                <div className="aspect-video w-full relative bg-slate-200 dark:bg-slate-700 rounded-[2.5rem] overflow-hidden shadow-2xl mb-16 border-8 border-white dark:border-slate-800">
-                  <iframe 
-                    className="w-full h-full"
-                    src={selectedItem.videoUrl}
-                    title={selectedItem.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowFullScreen
-                  ></iframe>
+          {/* Main 2-Column Reading Area: Sticky Left TOC + 68ch Reading Column */}
+          <div className="max-w-[1120px] mx-auto px-6 py-10 md:py-12">
+            <div className="grid grid-cols-1 lg:grid-cols-[224px_minmax(0,680px)] lg:gap-16 items-start">
+              {/* Sticky Left TOC Rail */}
+              <aside className="hidden lg:block sticky top-28" aria-label="On this page">
+                <div className="text-[11px] font-bold uppercase tracking-[0.09em] text-slate-400 mb-3">
+                  On this page
                 </div>
-              )}
+                <ul className="border-l border-slate-200 dark:border-slate-800 space-y-0.5 mb-7">
+                  {parsedArticle.toc.map((heading) => {
+                    const isActive = activeSectionId === heading.id;
+                    return (
+                      <li key={heading.id}>
+                        <button
+                          type="button"
+                          onClick={() => scrollToTocSection(heading.id)}
+                          className={`block w-full text-left pl-3.5 py-1.5 -ml-[1px] border-l-2 text-[13px] leading-snug transition-colors cursor-pointer ${
+                            isActive
+                              ? 'border-primary text-slate-900 dark:text-white font-semibold'
+                              : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                          }`}
+                        >
+                          {heading.label}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
 
-              <div className="prose prose-slate dark:prose-invert max-w-none prose-lg md:prose-xl prose-headings:tracking-tight prose-p:leading-relaxed prose-p:text-slate-600 dark:prose-p:text-slate-400">
-                {selectedItem.content.split('\n').map((paragraph, i) => {
-                  if (paragraph.startsWith('## ')) {
-                    return <h2 key={i} className="text-3xl font-bold mt-16 mb-8 text-slate-900 dark:text-white">{renderContentWithLinks(paragraph.replace('## ', ''))}</h2>;
-                  }
-                  if (paragraph.startsWith('### ')) {
-                    return <h3 key={i} className="text-2xl font-bold mt-12 mb-6 text-slate-900 dark:text-white">{renderContentWithLinks(paragraph.replace('### ', ''))}</h3>;
-                  }
-                  if (paragraph.startsWith('1. ') || paragraph.startsWith('2. ') || paragraph.startsWith('3. ') || paragraph.startsWith('4. ')) {
-                    return <li key={i} className="text-lg text-slate-600 dark:text-slate-400 ml-4 mb-4 list-decimal">{renderContentWithLinks(paragraph.substring(3))}</li>;
-                  }
-                  if (paragraph.startsWith('- ')) {
-                    return <li key={i} className="text-lg text-slate-600 dark:text-slate-400 ml-4 mb-4">{renderContentWithLinks(paragraph.replace('- ', ''))}</li>;
-                  }
-                  if (paragraph.startsWith('[chart:')) {
-                    const type = paragraph.match(/\[chart:(.*)\]/)?.[1];
-                    return type ? <ArticleChart key={i} type={type} /> : null;
-                  }
-                  if (paragraph.startsWith('![image]')) {
-                    // Custom image syntax: ![image](url|caption|size)
-                    const match = paragraph.match(/\!\[image\]\((.*?)\|(.*?)(?:\|(.*?))?\)/);
-                    if (match) {
-                      const [, rawUrl, caption, size] = match;
-                      const url = rawUrl.trim();
-                      const isSmall = size === 'small';
-                      const isFloatRight = size === 'float-right';
-                      const isVideo = url.endsWith('.mp4');
+                <div className="bg-[#F8F9FA] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#4A6F3C] dark:text-primary mb-1.5">
+                    Real Policy Data
+                  </div>
+                  <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-2.5">
+                    Compare these concepts against {storiesWithSync.length} actual in-force IUL policies tracked year by year.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveNav("Stories");
+                      setSelectedEducationId(null);
+                      setSelectedStoryId(null);
+                      window.scrollTo(0, 0);
+                    }}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#4A6F3C] dark:text-primary hover:underline cursor-pointer"
+                  >
+                    <span>View Case Studies</span>
+                    <ArrowRight size={12} />
+                  </button>
+                </div>
+              </aside>
+
+              {/* Focused Reading Column (~68ch) */}
+              <article className="min-w-0">
+                <div id="article-intro" className="scroll-mt-28">
+                  {/* Embedded Video (e.g. Article 15) cleanly framed at top of reading column */}
+                  {embedVideoUrl && (
+                    <div className="mb-9 aspect-video w-full rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-black">
+                      <iframe
+                        className="w-full h-full"
+                        src={embedVideoUrl}
+                        title={selectedItem.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  )}
+                </div>
+
+                {/* Rendered Article Content */}
+                <div>
+                  {parsedArticle.blocks.map((block, idx) => {
+                    if (block.type === 'heading') {
                       return (
-                        <figure key={i} className={`my-16 ${isSmall ? 'max-w-md mx-auto' : ''} ${isFloatRight ? 'md:float-right md:w-1/2 md:max-w-md md:ml-8 md:my-2' : ''}`}>
-                          <div className={`rounded-[2rem] overflow-hidden shadow-xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900`}>
+                        <div
+                          key={block.id}
+                          id={block.id}
+                          className="mt-11 mb-4 pt-7 border-t border-slate-200 dark:border-slate-800 scroll-mt-28 clear-both"
+                        >
+                          {block.eyebrow && (
+                            <div className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#4A6F3C] dark:text-primary mb-1.5">
+                              {block.eyebrow}
+                            </div>
+                          )}
+                          <h2 className="text-2xl font-bold text-slate-900 dark:text-white leading-snug tracking-tight">
+                            {renderContentWithLinks(block.title)}
+                          </h2>
+                          {block.subtitle && (
+                            <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
+                              {renderContentWithLinks(block.subtitle)}
+                            </p>
+                          )}
+                        </div>
+                      );
+                    }
+
+                    if (block.type === 'chart') {
+                      return (
+                        <div key={idx} className="clear-both">
+                          <ArticleChart type={block.chartType} />
+                        </div>
+                      );
+                    }
+
+                    if (block.type === 'image') {
+                      const isSmall = block.size === 'small';
+                      const isFloatRight = block.size === 'float-right';
+                      const isVideo = block.url.endsWith('.mp4');
+                      return (
+                        <figure
+                          key={idx}
+                          className={`my-9 ${isSmall ? 'max-w-md' : ''} ${
+                            isFloatRight ? 'md:float-right md:w-[46%] md:max-w-sm md:ml-7 md:mt-1 md:mb-4' : ''
+                          }`}
+                        >
+                          <div className="rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#F8F9FA] dark:bg-slate-900">
                             {isVideo ? (
-                              <ScrollVideoPlayer src={url} alt={caption} />
+                              <ScrollVideoPlayer src={block.url} alt={block.caption} />
                             ) : (
                               <img
-                                src={url}
-                                alt={caption}
-                                className="w-full h-auto"
+                                src={block.url}
+                                alt={block.caption}
+                                className="w-full h-auto block"
                                 referrerPolicy="no-referrer"
                                 onError={(e) => {
                                   const target = e.currentTarget;
-                                  if (!target.dataset.triedEncoded && url.includes(' ')) {
+                                  if (!target.dataset.triedEncoded && block.url.includes(' ')) {
                                     target.dataset.triedEncoded = 'true';
-                                    target.src = encodeURI(url);
-                                  } else if (!target.dataset.triedTypo && url.includes('Scenario B')) {
+                                    target.src = encodeURI(block.url);
+                                  } else if (!target.dataset.triedTypo && block.url.includes('Scenario B')) {
                                     target.dataset.triedTypo = 'true';
-                                    target.src = url.replace('Scenario B', 'Secnario B');
+                                    target.src = block.url.replace('Scenario B', 'Secnario B');
                                   }
                                 }}
                               />
                             )}
                           </div>
-                          <figcaption className="text-center mt-6 text-sm text-slate-500 italic font-medium">
-                            {caption}
+                          <figcaption className="mt-2.5 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400 flex items-baseline gap-2">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200 shrink-0">
+                              Fig. {block.figNum}
+                            </span>
+                            <span>{block.caption}</span>
                           </figcaption>
                         </figure>
                       );
                     }
-                  }
-                  if (paragraph.trim() === '') return null;
-                  return <p key={i} className="mb-8">{renderContentWithLinks(paragraph)}</p>;
-                })}
-              </div>
 
-              <div className="mt-24 pt-16 border-t border-slate-100 dark:border-slate-800">
-                <div className="bg-slate-50 dark:bg-slate-900/50 rounded-[3rem] p-10 md:p-16 text-center border border-slate-100 dark:border-slate-800">
-                  <h4 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-4">Ready to take the next step?</h4>
-                  <p className="text-lg text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto">
-                    Schedule a personalized consultation to see how these strategies can be tailored to your unique financial goals.
-                  </p>
-                  <button 
-                    onClick={() => setActiveNav("Contact")}
-                    className="stitch-button bg-primary text-white px-10 py-4 text-lg"
-                  >
-                    Get Started Now
-                  </button>
+                    if (block.type === 'ul') {
+                      return (
+                        <ul key={idx} className="my-6 space-y-3 pl-0 list-none">
+                          {block.items.map((itemText, liIdx) => (
+                            <li
+                              key={liIdx}
+                              className="text-[16.5px] leading-[1.72] text-slate-700 dark:text-slate-300 pl-5 relative"
+                            >
+                              <span className="absolute left-0 top-[11px] w-1.5 h-1.5 rounded-[1px] bg-primary" />
+                              {renderContentWithLinks(itemText)}
+                            </li>
+                          ))}
+                        </ul>
+                      );
+                    }
+
+                    if (block.type === 'ol') {
+                      return (
+                        <ol key={idx} className="my-6 space-y-3 pl-6 list-decimal marker:font-semibold marker:text-[#4A6F3C] dark:marker:text-primary">
+                          {block.items.map((itemText, liIdx) => (
+                            <li
+                              key={liIdx}
+                              className="text-[16.5px] leading-[1.72] text-slate-700 dark:text-slate-300 pl-1"
+                            >
+                              {renderContentWithLinks(itemText)}
+                            </li>
+                          ))}
+                        </ol>
+                      );
+                    }
+
+                    return (
+                      <p
+                        key={idx}
+                        className={
+                          block.isLead
+                            ? 'text-[18px] leading-[1.72] text-slate-900 dark:text-slate-100 mb-6'
+                            : 'text-[17px] leading-[1.78] text-slate-700 dark:text-slate-300 mb-6'
+                        }
+                      >
+                        {renderContentWithLinks(block.text)}
+                      </p>
+                    );
+                  })}
                 </div>
-              </div>
-            </motion.div>
+
+                {/* Clean Editorial Article Footer */}
+                <div className="mt-14 pt-8 border-t border-slate-200 dark:border-slate-800 space-y-5 clear-both">
+                  {/* Previous / Next Article Navigation */}
+                  {(prevArticle || nextArticle) && (
+                    <div className={`grid grid-cols-1 ${prevArticle && nextArticle ? 'sm:grid-cols-2' : ''} gap-3.5`}>
+                      {prevArticle && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedEducationId(prevArticle.id);
+                            window.scrollTo(0, 0);
+                          }}
+                          className="group text-left p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary hover:bg-[#F8F9FA] dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
+                        >
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1">
+                            <ArrowRight size={12} className="rotate-180" />
+                            <span>Previous Article</span>
+                          </div>
+                          <div className="font-display font-bold text-[15px] text-slate-900 dark:text-white group-hover:text-[#4A6F3C] dark:group-hover:text-primary transition-colors leading-snug">
+                            {prevArticle.title}
+                          </div>
+                          <div className="text-xs text-slate-500 mt-1">
+                            {prevArticle.category} · {prevArticle.duration}
+                          </div>
+                        </button>
+                      )}
+
+                      {nextArticle && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedEducationId(nextArticle.id);
+                            window.scrollTo(0, 0);
+                          }}
+                          className="group text-left p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary hover:bg-[#F8F9FA] dark:hover:bg-slate-800/70 transition-colors cursor-pointer flex items-center justify-between gap-4"
+                        >
+                          <div>
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                              Next in Education
+                            </div>
+                            <div className="font-display font-bold text-[15px] text-slate-900 dark:text-white group-hover:text-[#4A6F3C] dark:group-hover:text-primary transition-colors leading-snug">
+                              {nextArticle.title}
+                            </div>
+                            <div className="text-xs text-slate-500 mt-1">
+                              {nextArticle.category} · {nextArticle.duration}
+                            </div>
+                          </div>
+                          <ArrowRight size={18} className="text-[#4A6F3C] dark:text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Philosophy-Aligned Understated Footer Callout */}
+                  <div className="p-6 bg-[#F8F9FA] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                    <div className="max-w-md">
+                      <h4 className="font-display text-base font-bold text-slate-900 dark:text-white mb-1">
+                        See the theory tested on real policies
+                      </h4>
+                      <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                        No sales pitch—compare these concepts against {storiesWithSync.length} actual in-force IUL policies tracked year by year against their original illustrations.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveNav("Stories");
+                          setSelectedEducationId(null);
+                          setSelectedStoryId(null);
+                          window.scrollTo(0, 0);
+                        }}
+                        className="px-4 py-2 rounded bg-[#4A6F3C] hover:bg-[#3d5d31] text-white text-sm font-semibold transition-colors cursor-pointer"
+                      >
+                        Explore Case Studies
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveNav("Contact");
+                          setSelectedEducationId(null);
+                          setSelectedStoryId(null);
+                          window.scrollTo(0, 0);
+                        }}
+                        className="px-4 py-2 rounded bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-sm font-semibold transition-colors cursor-pointer"
+                      >
+                        Share Feedback
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       );
