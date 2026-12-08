@@ -2274,6 +2274,204 @@ EDUCATION_CONTENT.push(HEDGING_ARTICLE);
     deathClaim: { amount: "$39,458,334", paidYear: 2025, statementEndDate: "February 9, 2025", stampSrc: "/picture/card14-death-claim-paid.png" },
     finalAnalysis: "This indexed universal life policy was issued in February 2016 at age 37. The recorded premium history shows seven annual payments of approximately $1,548,127, totaling $10,836,889, followed by no premium in the final two completed years. The final supplied statement, ending February 9, 2025, shows accumulation value of $11,537,592.85. In that year, $844,578.31 in interest credits exceeded $147,925.33 in insurance charges, $112,169.28 in rider charges, and $67,116.48 in expense charges, increasing accumulation by $517,367.22. The latest blended annual crediting rate was 7.79%, and the nine-year arithmetic average was 7.24% before policy charges, including the zero-credit year. That average measures annual credits rather than a compounded or net policy return. The original January 2016 illustration assumed 7.00% and projected $12,434,228 at the end of year nine. Actual accumulation was $896,635.15, or approximately 7.21%, below that projection. The original plan also called for a switch from increasing Option B to level Option A coverage at the beginning of year eight. The actual policy retained Option B, so the cash-value comparison reflects different death-benefit coverage as well as the timing of credits and ongoing charges. At the final statement, reported basic death benefit of $29,458,334.85 plus the $10,000,000 term rider provided total death-benefit coverage of $39,458,334.85. The insured died in 2025, and a $39,458,334 death claim was paid. The claim is presented separately as the policy's insurance benefit. The performance ledgers stop at the last statement date, and the accumulation comparison uses values before loans."
   },
+  {
+    "id": 15,
+    "title": "12 Year Old Policy Averaging 5.97%",
+    "age": 43,
+    "policyYears": 12,
+    "return": "9.50%",
+    "category": "Stability",
+    "details": {
+      "totalPremium": "$300,000",
+      "indexRate": "9.50%",
+      "interestCredited": "$33,359",
+      "accumulationValue": "$383,146",
+      "deathBenefit": "$1,507,283",
+      "costOfInsurance": "$2,853"
+    },
+    "actualLedger": [
+      {
+        "year": 2015,
+        "premium": "50,000",
+        "rate": "10.96%",
+        "accum": "51,628",
+        "deathBenefit": "1,175,313"
+      },
+      {
+        "year": 2016,
+        "premium": "50,000",
+        "rate": "0.00%",
+        "accum": "89,306",
+        "deathBenefit": "1,212,972"
+      },
+      {
+        "year": 2017,
+        "premium": "50,000",
+        "rate": "12.89%",
+        "accum": "148,275",
+        "deathBenefit": "1,272,412"
+      },
+      {
+        "year": 2018,
+        "premium": "50,000",
+        "rate": "8.64%",
+        "accum": "206,488",
+        "deathBenefit": "1,377,603"
+      },
+      {
+        "year": 2019,
+        "premium": "50,000",
+        "rate": "2.10%",
+        "accum": "252,987",
+        "deathBenefit": "1,424,105"
+      },
+      {
+        "year": 2020,
+        "premium": "50,000",
+        "rate": "0.00%",
+        "accum": "294,264",
+        "deathBenefit": "1,418,401"
+      },
+      {
+        "year": 2021,
+        "premium": "0",
+        "rate": "12.50%",
+        "accum": "324,496",
+        "deathBenefit": "1,448,633"
+      },
+      {
+        "year": 2022,
+        "premium": "0",
+        "rate": "0.00%",
+        "accum": "318,521",
+        "deathBenefit": "1,442,658"
+      },
+      {
+        "year": 2023,
+        "premium": "0",
+        "rate": "0.00%",
+        "accum": "312,794",
+        "deathBenefit": "1,436,931"
+      },
+      {
+        "year": 2024,
+        "premium": "0",
+        "rate": "9.00%",
+        "accum": "335,318",
+        "deathBenefit": "1,459,232"
+      },
+      {
+        "year": 2025,
+        "premium": "0",
+        "rate": "6.02%",
+        "accum": "352,731",
+        "deathBenefit": "1,476,868"
+      },
+      {
+        "year": 2026,
+        "premium": "0",
+        "rate": "9.50%",
+        "accum": "383,146",
+        "deathBenefit": "1,507,283"
+      }
+    ],
+    "illustratedLedger": [
+      {
+        "year": 1,
+        "premium": "50,000",
+        "rate": "7.00%",
+        "accum": "45,408",
+        "deathBenefit": "1,169,545"
+      },
+      {
+        "year": 2,
+        "premium": "50,000",
+        "rate": "7.00%",
+        "accum": "93,788",
+        "deathBenefit": "1,217,925"
+      },
+      {
+        "year": 3,
+        "premium": "50,000",
+        "rate": "7.00%",
+        "accum": "145,314",
+        "deathBenefit": "1,269,451"
+      },
+      {
+        "year": 4,
+        "premium": "50,000",
+        "rate": "7.00%",
+        "accum": "200,165",
+        "deathBenefit": "1,324,302"
+      },
+      {
+        "year": 5,
+        "premium": "50,000",
+        "rate": "7.00%",
+        "accum": "258,507",
+        "deathBenefit": "1,382,644"
+      },
+      {
+        "year": 6,
+        "premium": "0",
+        "rate": "7.00%",
+        "accum": "270,898",
+        "deathBenefit": "1,124,137"
+      },
+      {
+        "year": 7,
+        "premium": "0",
+        "rate": "7.00%",
+        "accum": "284,260",
+        "deathBenefit": "1,124,137"
+      },
+      {
+        "year": 8,
+        "premium": "0",
+        "rate": "7.00%",
+        "accum": "298,722",
+        "deathBenefit": "1,124,137"
+      },
+      {
+        "year": 9,
+        "premium": "0",
+        "rate": "7.00%",
+        "accum": "314,425",
+        "deathBenefit": "1,124,137"
+      },
+      {
+        "year": 10,
+        "premium": "0",
+        "rate": "7.00%",
+        "accum": "331,537",
+        "deathBenefit": "1,124,137"
+      },
+      {
+        "year": 11,
+        "premium": "0",
+        "rate": "7.00%",
+        "accum": "352,758",
+        "deathBenefit": "1,124,137"
+      },
+      {
+        "year": 12,
+        "premium": "0",
+        "rate": "7.00%",
+        "accum": "375,323",
+        "deathBenefit": "1,124,137"
+      }
+    ],
+    "actualTotals": {
+      "premium": "300,000",
+      "rate": "5.97%"
+    },
+    "illustratedTotals": {
+      "premium": "250,000",
+      "rate": "7.00%"
+    },
+    "finalAnalysis": "This indexed universal life policy was issued in March 2014 at age 43. The recorded history shows $50,000 in premiums in each of the first six policy years, totaling $300,000, with no further premiums through year twelve. The original January 2014 illustration planned five $50,000 payments, totaling $250,000. The latest supplied statement, ending March 16, 2026, reports $383,146.37 in accumulation value and a $1,507,283.37 death benefit. During that year, the funded blended annual point-to-point account earned a 9.50% crediting rate and $33,358.77 in interest. After $2,853.12 in insurance charges and $90 in expense charges, accumulation value increased by $30,415.65. This followed a 6.02% credit in 2025. Across twelve completed policy years, the arithmetic average annual crediting rate is 5.97% before policy charges, including four zero-credit years. This average is not a compounded return or policy IRR. The original illustration assumed 7.00% and projected $375,323 in accumulation value at the end of year twelve. Actual accumulation is $7,823.37, or approximately 2.08%, above that projection. The comparison also reflects $50,000 in additional premium and different death-benefit coverage: the original plan switched from increasing Option B to level Option A at the beginning of year six, while the actual policy retained Option B. The higher accumulation value therefore should not be read as evidence that index credits exceeded the original assumptions. The ledgers compare matching completed policy years and use accumulation values before loans. These results show the policy's accumulated value and insurance protection through the latest statement date; future results are not guaranteed."
+  },
+
 ];
 
 const getCookie = (name: string) => {
