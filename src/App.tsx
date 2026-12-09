@@ -2472,6 +2472,78 @@ EDUCATION_CONTENT.push(HEDGING_ARTICLE);
     "finalAnalysis": "This indexed universal life policy was issued in March 2014 at age 43. The recorded history shows $50,000 in premiums in each of the first six policy years, totaling $300,000, with no further premiums through year twelve. The original January 2014 illustration planned five $50,000 payments, totaling $250,000. The latest supplied statement, ending March 16, 2026, reports $383,146.37 in accumulation value and a $1,507,283.37 death benefit. During that year, the funded blended annual point-to-point account earned a 9.50% crediting rate and $33,358.77 in interest. After $2,853.12 in insurance charges and $90 in expense charges, accumulation value increased by $30,415.65. This followed a 6.02% credit in 2025. Across twelve completed policy years, the arithmetic average annual crediting rate is 5.97% before policy charges, including four zero-credit years. This average is not a compounded return or policy IRR. The original illustration assumed 7.00% and projected $375,323 in accumulation value at the end of year twelve. Actual accumulation is $7,823.37, or approximately 2.08%, above that projection. The comparison also reflects $50,000 in additional premium and different death-benefit coverage: the original plan switched from increasing Option B to level Option A at the beginning of year six, while the actual policy retained Option B. The higher accumulation value therefore should not be read as evidence that index credits exceeded the original assumptions. The ledgers compare matching completed policy years and use accumulation values before loans. These results show the policy's accumulated value and insurance protection through the latest statement date; future results are not guaranteed."
   },
 
+  {
+    "id": 16,
+    "title": "3 Year Old Policy Averaging 4.87%",
+    "age": 58,
+    "policyYears": 3,
+    "return": "1.73%",
+    "category": "Stability",
+    "details": {
+      "totalPremium": "$375,000",
+      "indexRate": "1.73%",
+      "interestCredited": "$5,661",
+      "accumulationValue": "$332,471",
+      "deathBenefit": "$1,627,646",
+      "costOfInsurance": "$6,030"
+    },
+    "actualLedger": [
+      {
+        "year": 2024,
+        "premium": "125,000",
+        "rate": "9.54%",
+        "accum": "113,042",
+        "deathBenefit": "1,408,217"
+      },
+      {
+        "year": 2025,
+        "premium": "125,000",
+        "rate": "3.33%",
+        "accum": "223,525",
+        "deathBenefit": "1,518,700"
+      },
+      {
+        "year": 2026,
+        "premium": "125,000",
+        "rate": "1.73%",
+        "accum": "332,471",
+        "deathBenefit": "1,627,646"
+      }
+    ],
+    "illustratedLedger": [
+      {
+        "year": 1,
+        "premium": "125,000",
+        "rate": "6.00%",
+        "accum": "109,205",
+        "deathBenefit": "1,404,380"
+      },
+      {
+        "year": 2,
+        "premium": "125,000",
+        "rate": "6.00%",
+        "accum": "225,272",
+        "deathBenefit": "1,520,447"
+      },
+      {
+        "year": 3,
+        "premium": "125,000",
+        "rate": "6.00%",
+        "accum": "348,595",
+        "deathBenefit": "1,643,770"
+      }
+    ],
+    "actualTotals": {
+      "premium": "375,000",
+      "rate": "4.87%"
+    },
+    "illustratedTotals": {
+      "premium": "375,000",
+      "rate": "6.00%"
+    },
+    "finalAnalysis": "This indexed universal life policy was issued in December 2023 at age 58. Three annual premiums of $125,000 total $375,000 through the latest supplied statement, ending December 5, 2026, matching the original illustration's funding through policy year three. The first two years' values and crediting rates come from the prior policy review, and the latest year comes from the annual statement. Accumulation value is $332,471.40 and the death benefit is $1,627,646.40. For the latest year, the statement reports a 1.73% weighted interest rate, $5,661.12 in interest credits, and a separate $2,987.30 Classic bonus. Charges were $10,000 for premiums, $6,030.12 for insurance, $701.16 for riders, and $7,971 for expenses. Including the premium and both credit amounts, these charges reconcile the statement's $223,525.26 beginning balance to its $332,471.40 ending balance. The prior review reports that beginning balance as a rounded $223,525 in the 2025 history. The recorded annual crediting rates are 9.54%, 3.33%, and 1.73%, an arithmetic average of 4.87% before policy charges. The separate 2026 bonus is included in accumulation value and is not added to the reported 1.73% rate or this average. This average is not a compounded return or policy IRR. The original September 2023 illustration assumed 6.00% and projected $348,595 in accumulation value at the end of year three. Actual accumulation is $16,123.60, or approximately 4.63%, below that projection with the same cumulative premium. The increasing death benefit combines $1,295,175 of specified coverage with accumulation value; the displayed benefit already includes that value. Both ledgers compare the same three completed policy years using accumulation value before loans. This is an early policy history with results below the original projection; future performance is not guaranteed."
+  },
+
 ];
 
 const getCookie = (name: string) => {
