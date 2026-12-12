@@ -9,16 +9,13 @@ import {
   Sun, 
   Search, 
   Menu, 
-  Facebook, 
   Info, 
-  Mail,
   ChevronRight,
   X,
   ArrowRight,
   TrendingUp,
   Shield,
   ShieldCheck,
-  Zap,
   PlayCircle,
   FileText,
   Clock,
@@ -698,6 +695,74 @@ interface EducationItem {
   videoUrl?: string;
   audioUrl?: string;
   keyPoints?: string[];
+}
+
+function EducationCard({ item, onOpen }: { item: EducationItem; onOpen: (id: number) => void }) {
+  return (
+    <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md focus-within:ring-2 focus-within:ring-inset focus-within:ring-primary dark:border-slate-700 dark:bg-slate-800">
+      <div className="aspect-[2/1] relative overflow-hidden">
+        <img
+          src={item.image}
+          alt={item.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          referrerPolicy="no-referrer"
+        />
+        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+        <div className="absolute top-3 left-3">
+          <span className="px-2 py-1 rounded-sm bg-white/95 dark:bg-slate-900/90 backdrop-blur-md text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider shadow-sm">
+            {item.category}
+          </span>
+        </div>
+        <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
+          <CopyLinkButton
+            nav="Education"
+            educationId={item.id}
+            iconOnly
+            className="!rounded-md !bg-white/95 dark:!bg-slate-900/90 !text-[#4a6f3c] dark:!text-primary border-none"
+          />
+        </div>
+        {(item.type === 'video' || item.videoUrl) && (
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-primary/90 text-white flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+              <PlayCircle size={32} fill="currentColor" />
+            </div>
+          </div>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center gap-2.5 mb-2 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wide">
+          <div className="flex items-center gap-1.5">
+            {item.type === 'video' || item.videoUrl ? <PlayCircle size={14} /> : <FileText size={14} />}
+            <span>{item.type === 'video' ? 'video' : item.videoUrl ? 'video + article' : 'article'}</span>
+          </div>
+          <span>•</span>
+          <div className="flex items-center gap-1.5">
+            <Clock size={14} />
+            <span>{item.duration}</span>
+          </div>
+        </div>
+        <h3 className="text-pretty text-xl leading-6 font-bold mb-2 text-slate-900 dark:text-white group-hover:text-[#4a6f3c] dark:group-hover:text-primary transition-colors">
+          {item.title}
+        </h3>
+        <p className="text-slate-600 dark:text-slate-400 text-sm leading-5 mb-4 line-clamp-2">
+          {item.description}
+        </p>
+        <a
+          href={`?nav=Education&education=${item.id}`}
+          aria-label={item.title}
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            onOpen(item.id);
+          }}
+          className="mt-auto flex items-center text-[#4a6f3c] dark:text-primary font-bold text-sm gap-2 after:absolute after:inset-0"
+        >
+          <span>{item.type === 'video' ? 'Watch Video' : item.videoUrl ? 'Watch & Read' : 'Read Article'}</span>
+          <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+    </article>
+  );
 }
 
 const EDUCATION_CONTENT: EducationItem[] = [
@@ -3939,64 +4004,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
               {EDUCATION_CONTENT.map((item) => (
-                <div
-                  key={item.id}
-                  onClick={() => setSelectedEducationId(item.id)}
-                  className="group flex flex-col cursor-pointer bg-white dark:bg-slate-800 rounded-md overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow"
-                >
-                  <div className="aspect-[2/1] relative overflow-hidden">
-                    <img 
-                      src={item.image} 
-                      alt={item.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-                    <div className="absolute top-3 left-3">
-                      <span className="px-2 py-1 rounded-sm bg-white/95 dark:bg-slate-900/90 backdrop-blur-md text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider shadow-sm">
-                        {item.category}
-                      </span>
-                    </div>
-                    <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
-                      <CopyLinkButton 
-                        nav="Education" 
-                        educationId={item.id} 
-                        iconOnly 
-                        className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-none shadow-lg text-primary" 
-                      />
-                    </div>
-                    {(item.type === 'video' || item.videoUrl) && (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-16 h-16 rounded-full bg-primary/90 text-white flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
-                          <PlayCircle size={32} fill="currentColor" />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center gap-2.5 mb-2 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wide">
-                      <div className="flex items-center gap-1.5">
-                        {item.type === 'video' || item.videoUrl ? <PlayCircle size={14} /> : <FileText size={14} />}
-                        <span>{item.type === 'video' ? 'video' : item.videoUrl ? 'video + article' : 'article'}</span>
-                      </div>
-                      <span>•</span>
-                      <div className="flex items-center gap-1.5">
-                        <Clock size={14} />
-                        <span>{item.duration}</span>
-                      </div>
-                    </div>
-                    <h3 className="text-xl leading-6 font-bold mb-2 text-slate-900 dark:text-white group-hover:text-[#4a6f3c] dark:group-hover:text-primary transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-slate-600 dark:text-slate-400 text-sm leading-5 mb-4 line-clamp-2">
-                      {item.description}
-                    </p>
-                    <div className="mt-auto flex items-center text-[#4a6f3c] dark:text-primary font-bold text-sm gap-2">
-                      <span>{item.type === 'video' ? 'Watch Video' : item.videoUrl ? 'Watch & Read' : 'Read Article'}</span>
-                      <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </div>
+                <EducationCard key={item.id} item={item} onOpen={setSelectedEducationId} />
               ))}
             </div>
           </div>
@@ -4392,12 +4400,14 @@ export default function App() {
     const isHome = activeNav === "Home";
     const displayStories = isHome ? filteredStories.slice(0, 9) : filteredStories;
 
+    const controlRadius = isHome ? "rounded-md" : "rounded-2xl";
+
     return (
-      <section className="py-24 bg-[#F0F0F0] dark:bg-slate-900/50">
+      <section className={`bg-[#F0F0F0] dark:bg-slate-900/50 ${isHome ? "py-8 md:pb-14" : "py-24"}`}>
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+          <div className={`flex flex-col md:flex-row md:items-end justify-between ${isHome ? "gap-4 mb-5" : "gap-8 mb-16"}`}>
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Performance Showcase</h2>
+              <h2 className={`text-3xl md:text-4xl font-bold ${isHome ? "mb-2" : "mb-4"}`}>Performance Showcase</h2>
               <p className="text-slate-500 dark:text-slate-400 max-w-xl">
                 Filter through our library of real-life policy performance data to see how IUL handles different market conditions.
               </p>
@@ -4411,21 +4421,21 @@ export default function App() {
                   placeholder="Search stories..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-12 pr-6 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/20 transition-all w-full sm:w-64 shadow-sm"
+                  className={`${controlRadius} pl-12 pr-6 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/20 transition-all w-full sm:w-64 shadow-sm`}
                 />
               </div>
             </div>
           </div>
 
           {/* Categories */}
-          <div className="flex flex-wrap gap-2 mb-12">
+          <div className={`flex flex-wrap gap-2 ${isHome ? "mb-6" : "mb-12"}`}>
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-6 py-2 rounded-full text-sm font-bold transition-all ${
+                className={`${isHome ? "px-4 rounded-md" : "px-6 rounded-full"} py-2 text-sm font-bold transition-all ${
                   activeCategory === cat 
-                    ? 'bg-primary text-white shadow-lg shadow-primary/20' 
+                    ? (isHome ? 'bg-primary text-slate-950' : 'bg-primary text-white shadow-lg shadow-primary/20')
                     : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-sm'
                 }`}
               >
@@ -4434,7 +4444,7 @@ export default function App() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ${isHome ? "gap-6" : "gap-8"}`}>
             <AnimatePresence mode="popLayout">
               {displayStories.map((story, index) => (
                 <motion.div
@@ -4444,9 +4454,9 @@ export default function App() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ delay: index * 0.05 }}
-                  className="group bg-white dark:bg-slate-900/70 backdrop-blur-md border border-white dark:border-slate-800/20 shadow-xl rounded-3xl p-8 hover:border-primary/30 transition-all duration-500"
+                  className={`group bg-white dark:bg-slate-900/70 backdrop-blur-md border border-white dark:border-slate-800/20 hover:border-primary/30 transition-all duration-500 ${isHome ? "shadow-sm rounded-md p-5" : "shadow-xl rounded-3xl p-8"}`}
                 >
-                  <div className="flex justify-between items-start mb-6">
+                  <div className={`flex justify-between items-start ${isHome ? "mb-3" : "mb-6"}`}>
                     <div className="px-3 py-1 rounded-lg bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
                       {story.category}
                     </div>
@@ -4467,12 +4477,12 @@ export default function App() {
                     {story.title}
                   </h3>
                   
-                  <div className="grid grid-cols-2 gap-4 mb-8">
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
+                  <div className={`grid grid-cols-2 ${isHome ? "gap-3 mb-4" : "gap-4 mb-8"}`}>
+                    <div className={`${controlRadius} p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700`}>
                       <div className="text-xs text-slate-400 uppercase font-bold mb-1">Issue Age</div>
                       <div className="text-lg font-bold">{story.age}</div>
                     </div>
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
+                    <div className={`${controlRadius} p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700`}>
                       <div className="text-xs text-slate-400 uppercase font-bold mb-1">{story.deathClaim ? 'Years Tracked' : 'Years Active'}</div>
                       <div className="text-lg font-bold">{story.policyYears}</div>
                     </div>
@@ -4480,7 +4490,7 @@ export default function App() {
 
                   <button 
                     onClick={() => setSelectedStoryId(story.id)}
-                    className="w-full py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 group-hover:bg-primary group-hover:text-white font-bold transition-all flex items-center justify-center gap-2 border border-slate-100 dark:border-slate-700 cursor-pointer"
+                    className={`${controlRadius} w-full py-4 bg-slate-50 dark:bg-slate-800 group-hover:bg-primary group-hover:text-white font-bold transition-all flex items-center justify-center gap-2 border border-slate-100 dark:border-slate-700 cursor-pointer`}
                   >
                     View Full Case Study
                     <ChevronRight size={18} />
@@ -4491,13 +4501,13 @@ export default function App() {
           </div>
 
           {isHome && filteredStories.length > 9 && (
-            <div className="mt-16 text-center">
+            <div className="mt-8 text-center">
               <button 
                 onClick={() => {
                   setActiveNav("Stories");
                   window.scrollTo(0, 0);
                 }}
-                className="stitch-button bg-primary text-white inline-flex items-center gap-2 group shadow-xl shadow-primary/20"
+                className="rounded-md bg-primary px-5 py-3 font-bold text-slate-950 inline-flex items-center gap-2 group cursor-pointer hover:bg-[#98c47a]"
               >
                 See More Stories
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -4539,133 +4549,66 @@ export default function App() {
     }, []);
 
     const scroll = (direction: 'left' | 'right') => {
-      if (containerRef.current) {
-        const cardWidth = containerRef.current.querySelector('.article-card')?.clientWidth || 0;
-        const gap = 32; // gap-8
-        const scrollAmount = cardWidth + gap;
-        containerRef.current.scrollBy({
-          left: direction === 'right' ? scrollAmount : -scrollAmount,
-          behavior: 'smooth'
-        });
-      }
+      const list = containerRef.current;
+      if (!list || list.children.length < 2) return;
+      const [first, second] = list.children;
+      const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      list.scrollBy({
+        left: direction === 'right' ? step : -step,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      });
     };
 
+    const openEducation = (id: number | null) => {
+      setSelectedStoryId(null);
+      setSelectedEducationId(id);
+      setActiveNav("Education");
+      window.scrollTo(0, 0);
+    };
+
+    const arrowClass = "flex size-11 items-center justify-center rounded-md border border-slate-300 transition-colors enabled:cursor-pointer enabled:hover:border-primary enabled:hover:text-[#4a6f3c] disabled:opacity-35 dark:border-slate-600 dark:enabled:hover:text-primary";
+
     return (
-      <section className="py-24 bg-white dark:bg-slate-950 overflow-hidden border-t border-slate-100 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-end justify-between gap-8 mb-16">
+      <section aria-labelledby="article-heading" className="border-t border-slate-100 bg-white py-8 md:py-10 dark:border-slate-800 dark:bg-slate-950">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="mb-4 flex flex-col justify-between gap-3 md:mb-6 md:flex-row md:items-end md:gap-6">
             <div className="max-w-2xl">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900 dark:text-white">
-                Learn the <span className="text-primary">Mathematics</span> of IUL
+              <h2 id="article-heading" className="mb-2 text-balance text-3xl font-bold text-slate-900 md:text-4xl dark:text-white">
+                Learn the <span className="text-[#4a6f3c] dark:text-primary">Mathematics</span> of IUL
               </h2>
-              <p className="text-lg text-slate-600 dark:text-slate-400">
+              <p className="text-slate-600 dark:text-slate-400">
                 Explore our library of educational deep-dives. We strip away the marketing jargon and show you the actual engineering behind a successful policy.
               </p>
             </div>
-            <div className="flex gap-4">
-              <button 
-                onClick={() => scroll('left')}
-                disabled={!canScrollLeft}
-                className={`w-14 h-14 rounded-full flex items-center justify-center border transition-all ${
-                  !canScrollLeft 
-                    ? 'border-slate-100 text-slate-300 cursor-not-allowed' 
-                    : 'border-slate-300 text-slate-900 dark:text-white hover:border-primary hover:text-primary cursor-pointer shadow-lg'
-                }`}
+            <div className="flex shrink-0 items-center justify-between gap-3 md:gap-5">
+              <button
+                onClick={() => openEducation(null)}
+                className="group inline-flex min-h-11 cursor-pointer items-center gap-2 text-left text-sm font-bold text-[#4a6f3c] hover:underline dark:text-primary"
               >
-                <ArrowRight size={24} className="rotate-180" />
+                Education Library
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </button>
-              <button 
-                onClick={() => scroll('right')}
-                disabled={!canScrollRight}
-                className={`w-14 h-14 rounded-full flex items-center justify-center border transition-all ${
-                  !canScrollRight 
-                    ? 'border-slate-100 text-slate-300 cursor-not-allowed' 
-                    : 'border-slate-300 text-slate-900 dark:text-white hover:border-primary hover:text-primary cursor-pointer shadow-lg'
-                }`}
-              >
-                <ArrowRight size={24} />
-              </button>
+              <div className="flex gap-2">
+                <button aria-label="Previous article" onClick={() => scroll('left')} disabled={!canScrollLeft} className={arrowClass}>
+                  <ArrowRight size={20} className="rotate-180" />
+                </button>
+                <button aria-label="Next article" onClick={() => scroll('right')} disabled={!canScrollRight} className={arrowClass}>
+                  <ArrowRight size={20} />
+                </button>
+              </div>
             </div>
           </div>
 
-          <div 
+          <div
             ref={containerRef}
             onScroll={checkScroll}
-            className="flex gap-8 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-8 -mx-4 px-4"
+            className="grid snap-x snap-mandatory auto-cols-[100%] grid-flow-col gap-6 overflow-x-auto pb-1 scrollbar-hide sm:auto-cols-[calc((100%-1.5rem)/2)] lg:auto-cols-[calc((100%-3rem)/3)]"
           >
             {EDUCATION_CONTENT.map((item) => (
-              <div 
-                key={item.id}
-                onClick={() => {
-                  setSelectedEducationId(item.id);
-                  setActiveNav("Education");
-                  window.scrollTo(0, 0);
-                }}
-                className="article-card flex-shrink-0 w-[calc(100%-2rem)] sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] snap-start group cursor-pointer"
-              >
-                <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-500 h-full flex flex-col">
-                  <div className="aspect-[16/10] relative overflow-hidden">
-                    <img 
-                      src={item.image} 
-                      alt={item.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-                    <div className="absolute top-6 left-6">
-                      <span className="px-4 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-[10px] font-black text-slate-900 dark:text-white uppercase tracking-[0.2em] shadow-sm">
-                        {item.category}
-                      </span>
-                    </div>
-                    <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <CopyLinkButton 
-                        nav="Education" 
-                        educationId={item.id} 
-                        iconOnly 
-                        className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-none shadow-lg text-primary" 
-                      />
-                    </div>
-                  </div>
-                  <div className="p-8 flex-grow flex flex-col">
-                    <div className="flex items-center gap-4 mb-4 text-slate-400 text-[10px] font-bold uppercase tracking-widest">
-                      <div className="flex items-center gap-1.5">
-                        {item.type === 'video' ? <PlayCircle size={14} /> : <FileText size={14} />}
-                        <span>{item.type}</span>
-                      </div>
-                      <span className="text-slate-200 dark:text-slate-700">•</span>
-                      <div className="flex items-center gap-1.5">
-                        <Clock size={14} />
-                        <span>{item.duration}</span>
-                      </div>
-                    </div>
-                    <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors line-clamp-2 leading-tight">
-                      {item.title}
-                    </h3>
-                    <p className="text-slate-500 dark:text-slate-400 line-clamp-2 text-sm leading-relaxed mb-6">
-                      {item.description}
-                    </p>
-                    <div className="mt-auto flex items-center gap-2 text-primary font-bold text-sm">
-                      <span>Read Full Article</span>
-                      <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </div>
+              <div key={item.id} className="min-w-0 snap-start">
+                <EducationCard item={item} onOpen={openEducation} />
               </div>
             ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <button 
-              onClick={() => {
-                setActiveNav("Education");
-                setSelectedEducationId(null);
-                window.scrollTo(0, 0);
-              }}
-              className="stitch-button bg-[#363636] text-white inline-flex items-center gap-3 shadow-xl"
-            >
-              Explore Education Library
-              <ArrowRight size={20} />
-            </button>
           </div>
         </div>
       </section>
@@ -6018,100 +5961,39 @@ export default function App() {
         ) : activeNav === "Home" ? (
           <>
             {/* Hero Section */}
-            <section className="relative pt-20 pb-32 overflow-hidden bg-[#363636]">
-              {/* Decorative Elements */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
-                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px]" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-accent/5 rounded-full blur-[120px]" />
-              </div>
-
-              <div className="max-w-7xl mx-auto px-6">
-                <div className="flex flex-col lg:flex-row items-center gap-16">
-                  <div className="flex-1 text-center lg:text-left">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 text-primary text-sm font-bold mb-6"
+            <section className="bg-[#363636] text-white">
+              <div className="mx-auto grid max-w-7xl items-center gap-6 px-5 py-6 sm:px-6 sm:py-8 min-[900px]:grid-cols-2 min-[900px]:gap-10 xl:gap-14">
+                <div className="text-center min-[900px]:text-left">
+                  <h1 className="text-[clamp(1.875rem,9vw,3rem)] font-bold leading-[1.06] min-[900px]:text-[clamp(2.5rem,4.7vw,3.75rem)]">
+                    Real Results from <span className="block text-primary">Actual IUL Policies</span>
+                  </h1>
+                  <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-6 text-slate-300 min-[900px]:mx-0 xl:text-lg xl:leading-7">
+                    Indexed Universal Life (IUL) isn't just theory. See how real people are using these policies to build wealth, protect their families, and secure their future.
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 min-[900px]:justify-start">
+                    <button
+                      onClick={() => setActiveNav("Stories")}
+                      className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-primary px-4 text-sm font-bold text-slate-950 transition-colors hover:bg-[#98c47a] sm:px-5 sm:text-base"
                     >
-                      <Zap size={14} />
-                      <span>New Success Stories Added</span>
-                    </motion.div>
-                    <motion.h1 
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.1 }}
-                      className="text-5xl md:text-7xl font-bold mb-8 leading-[1.1] text-white"
+                      Explore Stories
+                      <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+                    </button>
+                    <button
+                      onClick={() => setActiveNav("How it Works")}
+                      className="min-h-11 cursor-pointer text-sm font-semibold underline decoration-white/50 underline-offset-4 hover:decoration-white sm:text-base"
                     >
-                      Real Results from <br />
-                      <span className="text-primary">Actual IUL Policies</span>
-                    </motion.h1>
-                    <motion.p 
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.2 }}
-                      className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
-                    >
-                      Indexed Universal Life (IUL) isn't just theory. See how real people are using these policies to build wealth, protect their families, and secure their future.
-                    </motion.p>
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.3 }}
-                      className="flex flex-wrap justify-center lg:justify-start gap-4"
-                    >
-                      <button 
-                        onClick={() => setActiveNav("Stories")}
-                        className="stitch-button bg-primary text-white flex items-center gap-2 group shadow-xl shadow-primary/20 cursor-pointer"
-                      >
-                        Explore Stories
-                        <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                      </button>
-                      <button 
-                        onClick={() => setActiveNav("How it Works")}
-                        className="stitch-button bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors"
-                      >
-                        How it Works
-                      </button>
-                    </motion.div>
-                    
-                    <motion.div 
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.5 }}
-                      className="mt-12 flex items-center justify-center lg:justify-start gap-8 opacity-60 text-slate-400"
-                    >
-                      <div className="flex items-center gap-2">
-                        <ShieldCheck size={20} />
-                        <span className="text-sm font-medium">Verified Data</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <TrendingUp size={20} />
-                        <span className="text-sm font-medium">Real Performance</span>
-                      </div>
-                    </motion.div>
+                      How it Works
+                    </button>
                   </div>
-
-                  <motion.div 
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.2 }}
-                    className="flex-1 w-full max-w-2xl"
-                  >
-                    <div className="relative">
-                      <div className="absolute -inset-4 bg-gradient-to-tr from-primary to-accent opacity-10 blur-2xl rounded-[3rem]" />
-                      <div className="relative rounded-3xl overflow-hidden aspect-video bg-slate-900 shadow-2xl border-8 border-white/10">
-                        <iframe 
-                          className="w-full h-full scale-[1.02]"
-                          src="https://www.youtube.com/embed/7qev12ABwwU?rel=0&modestbranding=1" 
-                          title="IUL Success Stories Intro"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                          allowFullScreen
-                        ></iframe>
-                        <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/20 to-transparent" />
-                      </div>
-                    </div>
-                  </motion.div>
                 </div>
+
+                <iframe
+                  className="mx-auto aspect-video w-full max-w-xl rounded-md bg-black"
+                  src="https://www.youtube.com/embed/7qev12ABwwU?rel=0&modestbranding=1"
+                  title="IUL Success Stories Intro"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
               </div>
             </section>
 
@@ -6274,58 +6156,42 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#363636] pt-20 pb-10 border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
-            <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="relative w-8 h-8 flex items-center justify-center">
+      <footer className="bg-[#363636] text-white">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 py-6 md:flex-row md:items-center md:gap-10 md:py-8">
+            <div className="max-w-xl">
+              <a href="/" className="mb-2 inline-flex items-center gap-2">
+                <span className="relative flex size-8 items-center justify-center">
                   <Shield className="absolute inset-0 text-primary" size={32} strokeWidth={1.5} />
-                  <TrendingUp className="relative text-primary mb-0.5" size={14} strokeWidth={2.5} />
-                </div>
-                <span className="text-xl font-bold tracking-tight text-white">
-                  IUL<span className="text-primary">Success</span>Stories
+                  <TrendingUp className="relative mb-0.5 text-primary" size={14} strokeWidth={2.5} />
                 </span>
-              </div>
-              <p className="text-white max-w-md leading-relaxed">
+                <span className="text-xl font-bold tracking-tight">IUL<span className="text-primary">Success</span>Stories</span>
+              </a>
+              <p className="text-pretty text-sm leading-5 text-slate-200">
                 Providing transparency and real-world data for Indexed Universal Life insurance policies. Our mission is to educate and empower individuals with actual performance results.
               </p>
             </div>
-            
-            <div>
-              <h4 className="font-bold mb-6 uppercase text-xs tracking-widest text-white">Quick Links</h4>
-              <ul className="space-y-4">
-                <li><a href="#" className="text-white hover:text-primary transition-colors">Success Stories</a></li>
-                <li><a href="#" className="text-white hover:text-primary transition-colors">IUL Education</a></li>
-                <li><a href="#" className="text-white hover:text-primary transition-colors">FAQ</a></li>
-                <li><a href="#" className="text-white hover:text-primary transition-colors">Contact Us</a></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="font-bold mb-6 uppercase text-xs tracking-widest text-white">Connect</h4>
-              <div className="flex gap-4">
-                <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-primary hover:text-white transition-all shadow-sm">
-                  <Facebook size={20} />
+            <nav aria-label="Footer" className="grid shrink-0 grid-cols-2 gap-x-6 text-sm font-medium lg:grid-cols-3 lg:gap-x-10">
+              {[
+                ['Home', '/'],
+                ['Success Stories', '?nav=Stories'],
+                ['IUL Education', '?nav=Education'],
+                ['How it Works', '?nav=How+it+Works'],
+                ['Calculator', '?nav=Calculator'],
+                ['Contact Us', '?nav=Contact']
+              ].map(([label, href]) => (
+                <a key={href} href={href} className="flex min-h-10 items-center hover:text-primary hover:underline">
+                  {label}
                 </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-primary hover:text-white transition-all shadow-sm">
-                  <Mail size={20} />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-primary hover:text-white transition-all shadow-sm">
-                  <Info size={20} />
-                </a>
-              </div>
-            </div>
+              ))}
+            </nav>
           </div>
-          
-          <div className="pt-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-            <p className="text-sm text-white">
-              © 2026 IUL Success Stories. All rights reserved.
-            </p>
-            <div className="flex gap-8">
-              <a href="#" className="text-xs text-white hover:text-primary">Privacy Policy</a>
-              <a href="#" className="text-xs text-white hover:text-primary">Terms of Service</a>
-              <a href="#" className="text-xs text-white hover:text-primary">Disclosures</a>
+          <div className="flex flex-col justify-between gap-2 border-t border-white/15 py-4 text-xs text-slate-200 md:flex-row md:items-center">
+            <p>© 2026 IUL Success Stories. All rights reserved.</p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 md:gap-x-6">
+              <span>Privacy Policy</span>
+              <span>Terms of Service</span>
+              <span>Disclosures</span>
             </div>
           </div>
         </div>
