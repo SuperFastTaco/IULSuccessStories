@@ -3988,7 +3988,7 @@ export default function App() {
     return (
       <div className="min-h-screen bg-white dark:bg-slate-900">
         {/* Education Hero */}
-        <section className="bg-[#e8f1e4] dark:bg-[#1e332d] py-6 md:py-8">
+        <section className="bg-[#e8f1e4] dark:bg-[#1e332d] py-10 sm:py-14">
           <div className="max-w-7xl mx-auto px-5 md:px-6 text-center">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] text-balance text-slate-900 dark:text-white">
               Master How <span className="text-[#4a6f3c] dark:text-[#aed394]">Indexed Universal Life</span> Works
@@ -4396,55 +4396,54 @@ export default function App() {
     );
   };
 
-  const PerformanceShowcase = () => {
+  const renderPerformanceShowcase = () => {
     const isHome = activeNav === "Home";
     const displayStories = isHome ? filteredStories.slice(0, 9) : filteredStories;
 
-    const controlRadius = isHome ? "rounded-md" : "rounded-2xl";
-
     return (
-      <section className={`bg-[#F0F0F0] dark:bg-slate-900/50 ${isHome ? "py-8 md:pb-14" : "py-24"}`}>
+      <section aria-label="Policy results" className="bg-[#F0F0F0] py-6 sm:py-8 md:pb-14 dark:bg-slate-900/50">
         <div className="max-w-7xl mx-auto px-6">
-          <div className={`flex flex-col md:flex-row md:items-end justify-between ${isHome ? "gap-4 mb-5" : "gap-8 mb-16"}`}>
-            <div>
-              <h2 className={`text-3xl md:text-4xl font-bold ${isHome ? "mb-2" : "mb-4"}`}>Performance Showcase</h2>
-              <p className="text-slate-500 dark:text-slate-400 max-w-xl">
-                Filter through our library of real-life policy performance data to see how IUL handles different market conditions.
-              </p>
-            </div>
-            
-            <div className="flex flex-col sm:flex-row gap-4">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                <input 
-                  type="text" 
+          <div className={isHome ? "mb-6" : "mb-6 flex flex-col gap-4 min-[800px]:flex-row min-[800px]:items-center min-[800px]:justify-between"}>
+            <div className={isHome ? "mb-5 flex flex-col justify-between gap-4 md:flex-row md:items-end" : "min-[800px]:order-last"}>
+              {isHome && (
+                <div>
+                  <h2 className="mb-2 text-3xl font-bold md:text-4xl">Performance Showcase</h2>
+                  <p className="max-w-xl text-slate-500 dark:text-slate-400">
+                    Filter through our library of real-life policy performance data to see how IUL handles different market conditions.
+                  </p>
+                </div>
+              )}
+              <div className="relative w-full sm:w-64 sm:shrink-0">
+                <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <input
+                  type="search"
+                  aria-label="Search stories"
                   placeholder="Search stories..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className={`${controlRadius} pl-12 pr-6 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/20 transition-all w-full sm:w-64 shadow-sm`}
+                  className="w-full rounded-md border border-slate-200 bg-white py-3 pl-12 pr-6 shadow-sm transition-all focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
             </div>
+            <div role="group" aria-label="Filter stories by category" className="flex flex-wrap gap-2">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  aria-pressed={activeCategory === cat}
+                  className={`cursor-pointer rounded-md px-4 py-2 text-sm font-bold transition-colors max-[530px]:flex-[1_0_27%] max-[530px]:px-2 ${
+                    activeCategory === cat
+                      ? 'bg-primary text-slate-950'
+                      : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-sm'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Categories */}
-          <div className={`flex flex-wrap gap-2 ${isHome ? "mb-6" : "mb-12"}`}>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`${isHome ? "px-4 rounded-md" : "px-6 rounded-full"} py-2 text-sm font-bold transition-all ${
-                  activeCategory === cat 
-                    ? (isHome ? 'bg-primary text-slate-950' : 'bg-primary text-white shadow-lg shadow-primary/20')
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-sm'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ${isHome ? "gap-6" : "gap-8"}`}>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="popLayout">
               {displayStories.map((story, index) => (
                 <motion.div
@@ -4454,10 +4453,10 @@ export default function App() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ delay: index * 0.05 }}
-                  className={`group bg-white dark:bg-slate-900/70 backdrop-blur-md border border-white dark:border-slate-800/20 hover:border-primary/30 transition-all duration-500 ${isHome ? "shadow-sm rounded-md p-5" : "shadow-xl rounded-3xl p-8"}`}
+                  className="group flex flex-col rounded-md border border-white bg-white p-5 shadow-sm backdrop-blur-md transition-colors hover:border-primary/30 dark:border-slate-800/20 dark:bg-slate-900/70"
                 >
-                  <div className={`flex justify-between items-start ${isHome ? "mb-3" : "mb-6"}`}>
-                    <div className="px-3 py-1 rounded-lg bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
+                  <div className="mb-3 flex flex-wrap items-start justify-between gap-y-1">
+                    <div className="px-3 py-1 rounded-md bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
                       {story.category}
                     </div>
                     <div className="flex items-center gap-3">
@@ -4465,7 +4464,7 @@ export default function App() {
                         nav="Stories" 
                         storyId={story.id} 
                         iconOnly 
-                        className="!p-0 border-none hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" 
+                        className="!rounded-md !p-0 border-none hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400"
                       />
                       <div className="text-2xl font-bold text-primary">
                         {story.return}
@@ -4477,12 +4476,12 @@ export default function App() {
                     {story.title}
                   </h3>
                   
-                  <div className={`grid grid-cols-2 ${isHome ? "gap-3 mb-4" : "gap-4 mb-8"}`}>
-                    <div className={`${controlRadius} p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700`}>
+                  <div className="mt-auto mb-4 grid grid-cols-2 gap-3">
+                    <div className="rounded-md p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
                       <div className="text-xs text-slate-400 uppercase font-bold mb-1">Issue Age</div>
                       <div className="text-lg font-bold">{story.age}</div>
                     </div>
-                    <div className={`${controlRadius} p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700`}>
+                    <div className="rounded-md p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
                       <div className="text-xs text-slate-400 uppercase font-bold mb-1">{story.deathClaim ? 'Years Tracked' : 'Years Active'}</div>
                       <div className="text-lg font-bold">{story.policyYears}</div>
                     </div>
@@ -4490,7 +4489,7 @@ export default function App() {
 
                   <button 
                     onClick={() => setSelectedStoryId(story.id)}
-                    className={`${controlRadius} w-full py-4 bg-slate-50 dark:bg-slate-800 group-hover:bg-primary group-hover:text-white font-bold transition-all flex items-center justify-center gap-2 border border-slate-100 dark:border-slate-700 cursor-pointer`}
+                    className="rounded-md w-full py-4 bg-slate-50 dark:bg-slate-800 group-hover:bg-primary group-hover:text-slate-950 font-bold transition-colors flex items-center justify-center gap-2 border border-slate-100 dark:border-slate-700 cursor-pointer"
                   >
                     View Full Case Study
                     <ChevronRight size={18} />
@@ -5962,7 +5961,7 @@ export default function App() {
           <>
             {/* Hero Section */}
             <section className="bg-[#363636] text-white">
-              <div className="mx-auto grid max-w-7xl items-center gap-6 px-5 py-6 sm:px-6 sm:py-8 min-[900px]:grid-cols-2 min-[900px]:gap-10 xl:gap-14">
+              <div className="mx-auto grid max-w-7xl items-center gap-6 px-5 py-10 sm:px-6 sm:py-14 min-[900px]:grid-cols-2 min-[900px]:gap-10 xl:gap-14">
                 <div className="text-center min-[900px]:text-left">
                   <h1 className="text-[clamp(1.875rem,9vw,3rem)] font-bold leading-[1.06] min-[900px]:text-[clamp(2.5rem,4.7vw,3.75rem)]">
                     Real Results from <span className="block text-primary">Actual IUL Policies</span>
@@ -5997,7 +5996,7 @@ export default function App() {
               </div>
             </section>
 
-            <PerformanceShowcase />
+            {renderPerformanceShowcase()}
           </>
         ) : activeNav === "How it Works" ? (
           <HowItWorksPage />
@@ -6011,124 +6010,27 @@ export default function App() {
           </ErrorBoundary>
         ) : activeNav === "Stories" ? (
           <>
-            {/* Stories Hero Section */}
-            <section className="pt-24 pb-20 bg-[#363636] text-white overflow-hidden relative">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
-                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px]" />
-              </div>
-              
-              <div className="max-w-7xl mx-auto px-6">
-                <div className="flex flex-col lg:flex-row items-center gap-16">
-                  <div className="flex-1 text-center lg:text-left">
-                    <motion.h1 
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="text-5xl md:text-6xl font-bold mb-8 leading-tight"
-                    >
-                      IUL <span className="text-primary">Performance Showcase</span>
-                    </motion.h1>
-                    <motion.p 
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.1 }}
-                      className="text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-10"
-                    >
-                      The following are real examples of in-force IUL policies that have been tracked year by year, then compared to the original illustration, to show how they have performed over time.
-                    </motion.p>
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.2 }}
-                      className="flex flex-wrap justify-center lg:justify-start gap-4"
-                    >
-                      <button 
-                        onClick={() => setActiveNav("How it Works")}
-                        className="stitch-button bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors"
-                      >
-                        How it Works
-                      </button>
-                    </motion.div>
-                  </div>
-
-                  <motion.div 
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2, duration: 0.8 }}
-                    className="flex-1 flex justify-center lg:justify-end"
-                  >
-                    <div className="relative w-full max-w-md">
-                      {/* Main Performance Card */}
-                      <div className="relative z-10 bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[2.5rem] p-8 shadow-2xl overflow-hidden">
-                        <div className="flex justify-between items-center mb-8">
-                          <div>
-                            <div className="text-[10px] uppercase tracking-widest font-bold text-primary mb-1">Indexing Strategy</div>
-                            <div className="text-2xl font-bold text-white">Account Value</div>
-                          </div>
-                          <div className="px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-bold">
-                            +7.8%
-                          </div>
-                        </div>
-
-                        {/* Stylized Chart */}
-                        <div className="h-32 w-full relative mb-6">
-                          <svg viewBox="0 0 200 80" className="w-full h-full text-primary">
-                            <defs>
-                              <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="currentColor" stopOpacity="0.3" />
-                                <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-                              </linearGradient>
-                            </defs>
-                            <path 
-                              d="M0 60 Q 20 55, 40 65 T 80 40 T 120 45 T 160 20 T 200 10" 
-                              fill="none" 
-                              stroke="currentColor" 
-                              strokeWidth="3" 
-                              strokeLinecap="round"
-                            />
-                            <path 
-                              d="M0 60 Q 20 55, 40 65 T 80 40 T 120 45 T 160 20 T 200 10 L 200 80 L 0 80 Z" 
-                              fill="url(#chartGradient)" 
-                            />
-                            <circle cx="160" cy="20" r="4" fill="currentColor" />
-                            <circle cx="160" cy="20" r="8" fill="currentColor" fillOpacity="0.2" />
-                          </svg>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-4">
-                          <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                            <div className="text-[10px] text-slate-400 uppercase font-bold mb-1">Floor</div>
-                            <div className="text-lg font-bold text-white">0%</div>
-                          </div>
-                          <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                            <div className="text-[10px] text-slate-400 uppercase font-bold mb-1">Cap</div>
-                            <div className="text-lg font-bold text-white">12.5%</div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Floating Decorative Elements */}
-                      <motion.div 
-                        animate={{ y: [0, -15, 0] }}
-                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute -top-6 -right-6 z-20 bg-primary p-4 rounded-2xl shadow-xl"
-                      >
-                        <TrendingUp className="text-white" size={24} />
-                      </motion.div>
-                      
-                      <motion.div 
-                        animate={{ y: [0, 15, 0] }}
-                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                        className="absolute -bottom-4 -left-4 z-20 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 shadow-xl"
-                      >
-                        <ShieldCheck className="text-primary" size={24} />
-                      </motion.div>
-                    </div>
-                  </motion.div>
+            <section className="bg-[#363636] text-white">
+              <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-10 text-center sm:px-6 sm:py-14 md:flex-row md:gap-8 md:text-left">
+                <div>
+                  <h1 className="text-[clamp(1.375rem,7.1vw,2.25rem)] font-bold leading-[1.1] lg:text-5xl">
+                    IUL <span className="text-primary">Performance Showcase</span>
+                  </h1>
+                  <p className="mt-3 max-w-2xl text-balance text-base leading-6 text-slate-300 xl:text-lg xl:leading-7">
+                    Compare the actual performance of Indexed Universal Life policies with their original illustrations, year by year.
+                  </p>
                 </div>
+                <button
+                  onClick={() => setActiveNav("How it Works")}
+                  className="group inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-md border border-white/40 px-5 text-sm font-semibold transition-colors hover:bg-white/10 sm:text-base"
+                >
+                  How it Works
+                  <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+                </button>
               </div>
             </section>
 
-            <PerformanceShowcase />
+            {renderPerformanceShowcase()}
           </>
         ) : activeNav === "Contact" ? (
           <ContactPage />
