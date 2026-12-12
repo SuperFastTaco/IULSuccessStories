@@ -19,7 +19,6 @@ import {
   Shield,
   ShieldCheck,
   Zap,
-  BookOpen,
   PlayCircle,
   FileText,
   Clock,
@@ -3924,60 +3923,28 @@ export default function App() {
     return (
       <div className="min-h-screen bg-white dark:bg-slate-900">
         {/* Education Hero */}
-        <section className="relative pt-32 pb-24 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2000" 
-              alt="Office Background" 
-              className="w-full h-full object-cover opacity-20 dark:opacity-10"
-              referrerPolicy="no-referrer"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-white via-white/80 to-white dark:from-slate-900 dark:via-slate-900/80 dark:to-slate-900" />
-          </div>
-
-          <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-bold mb-6"
-            >
-              <BookOpen size={16} />
-              <span>Knowledge Base</span>
-            </motion.div>
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-5xl md:text-7xl font-bold mb-8 text-slate-900 dark:text-white"
-            >
-              Master How <span className="text-primary">Indexed Universal Life</span> Works
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed"
-            >
+        <section className="bg-[#e8f1e4] dark:bg-[#1e332d] py-6 md:py-8">
+          <div className="max-w-7xl mx-auto px-5 md:px-6 text-center">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] text-balance text-slate-900 dark:text-white">
+              Master How <span className="text-[#4a6f3c] dark:text-[#aed394]">Indexed Universal Life</span> Works
+            </h1>
+            <p className="mt-3 max-w-4xl mx-auto text-balance text-[15px] md:text-base leading-6 text-slate-700 dark:text-slate-200">
               Indexed Universal Life is a simple concept made complex from over 20 years of refinement and improvement. You don't need to understand every detail to start your IUL journey, but you deserve total clarity on how it builds your financial future.
-            </motion.p>
+            </p>
           </div>
         </section>
 
         {/* Content Grid */}
-        <section className="pb-24">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {EDUCATION_CONTENT.map((item, index) => (
-                <motion.div
+        <section className="pt-5 pb-10 md:pt-7 md:pb-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+              {EDUCATION_CONTENT.map((item) => (
+                <div
                   key={item.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
                   onClick={() => setSelectedEducationId(item.id)}
-                  className="group cursor-pointer bg-white dark:bg-slate-800 rounded-[2rem] overflow-hidden border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all duration-300"
+                  className="group flex flex-col cursor-pointer bg-white dark:bg-slate-800 rounded-md overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <div className="aspect-video relative overflow-hidden">
+                  <div className="aspect-[2/1] relative overflow-hidden">
                     <img 
                       src={item.image} 
                       alt={item.title}
@@ -3985,12 +3952,12 @@ export default function App() {
                       referrerPolicy="no-referrer"
                     />
                     <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-                    <div className="absolute top-4 left-4 flex flex-col gap-2">
-                      <span className="px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider shadow-sm">
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2 py-1 rounded-sm bg-white/95 dark:bg-slate-900/90 backdrop-blur-md text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider shadow-sm">
                         {item.category}
                       </span>
                     </div>
-                    <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
                       <CopyLinkButton 
                         nav="Education" 
                         educationId={item.id} 
@@ -4006,8 +3973,8 @@ export default function App() {
                       </div>
                     )}
                   </div>
-                  <div className="p-8">
-                    <div className="flex items-center gap-4 mb-4 text-slate-400 text-xs font-bold uppercase tracking-widest">
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-center gap-2.5 mb-2 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wide">
                       <div className="flex items-center gap-1.5">
                         {item.type === 'video' || item.videoUrl ? <PlayCircle size={14} /> : <FileText size={14} />}
                         <span>{item.type === 'video' ? 'video' : item.videoUrl ? 'video + article' : 'article'}</span>
@@ -4018,18 +3985,18 @@ export default function App() {
                         <span>{item.duration}</span>
                       </div>
                     </div>
-                    <h3 className="text-xl font-bold mb-4 text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                    <h3 className="text-xl leading-6 font-bold mb-2 text-slate-900 dark:text-white group-hover:text-[#4a6f3c] dark:group-hover:text-primary transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 line-clamp-2">
+                    <p className="text-slate-600 dark:text-slate-400 text-sm leading-5 mb-4 line-clamp-2">
                       {item.description}
                     </p>
-                    <div className="flex items-center text-primary font-bold text-sm gap-2">
+                    <div className="mt-auto flex items-center text-[#4a6f3c] dark:text-primary font-bold text-sm gap-2">
                       <span>{item.type === 'video' ? 'Watch Video' : item.videoUrl ? 'Watch & Read' : 'Read Article'}</span>
                       <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
