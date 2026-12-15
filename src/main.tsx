@@ -1,13 +1,25 @@
-import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import ErrorBoundary from './components/ErrorBoundary.tsx';
+import { pageAt } from './routes';
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!;
+const page = pageAt(window.location.pathname);
+if (!page) throw new Error('Missing public page');
+const app = (
   <StrictMode>
     <ErrorBoundary>
-      <App />
+      <App page={page} />
     </ErrorBoundary>
-  </StrictMode>,
+  </StrictMode>
 );
+
+if (root.hasChildNodes()) {
+  hydrateRoot(root, app);
+} else {
+  // The Vite development shell has no static markup.
+  document.title = page.title;
+  createRoot(root).render(app);
+}

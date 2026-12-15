@@ -38,10 +38,11 @@ import {
   Database,
   RefreshCw
 } from 'lucide-react';
-import { initAuth, googleSignIn, logout, fetchSpreadsheetValues } from './utils/firebaseAuth';
+import { origin, pathFor, type Page } from './routes';
 import { motion, AnimatePresence } from 'motion/react';
 import RothConversionCalculator from './components/RothConversionCalculator';
 import ErrorBoundary from './components/ErrorBoundary';
+import ChartContainer from './components/ChartContainer';
 import PolicyReport from './components/PolicyReport';
 import { 
   LineChart, 
@@ -55,25 +56,19 @@ import {
   YAxis, 
   CartesianGrid, 
   Tooltip, 
-  Legend, 
-  ResponsiveContainer 
+  Legend,
 } from 'recharts';
 
-// Keep the large historical dataset in memory while users move between pages.
+// Reuse historical data if the calculator remounts in this document.
 let cachedIndexPayload: any = null;
 let cachedIndexSeriesMaps: Map<string, Map<string, number>> | null = null;
 
-const CopyLinkButton = ({ nav, storyId, educationId, className, iconOnly = false }: { nav?: string, storyId?: number, educationId?: number, className?: string, iconOnly?: boolean }) => {
+const CopyLinkButton = ({ nav, storyId, educationId, className, iconOnly = false }: { nav: string, storyId?: number, educationId?: number, className?: string, iconOnly?: boolean }) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
-    const params = new URLSearchParams();
-    if (nav) params.set('nav', nav);
-    if (storyId) params.set('story', storyId.toString());
-    if (educationId) params.set('education', educationId.toString());
-    
-    const url = `${window.location.origin}${window.location.pathname}${params.toString() ? '?' + params.toString() : ''}`;
+    const url = origin + pathFor(nav, storyId ?? educationId);
     navigator.clipboard.writeText(url);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -128,7 +123,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       <div className={cardClass}>
         <h4 className={titleClass}>The "Fatal Flaw" of Term Insurance: Rising Annual Cost</h4>
         <div className="h-[290px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart data={data} margin={{ top: 10, right: 14, left: 16, bottom: 22 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
               <XAxis dataKey="age" tick={{ fontSize: 12, fill: '#64748b' }} label={{ value: 'Age', position: 'insideBottom', offset: -12, fontSize: 12, fill: '#64748b' }} />
@@ -139,7 +134,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
               />
               <Line type="monotone" dataKey="cost" stroke="#dc2626" strokeWidth={2.5} dot={{ r: 4.5, fill: '#ffffff', stroke: '#dc2626', strokeWidth: 2 }} activeDot={{ r: 6 }} />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <p className={footnoteClass}>By age 80, annual term premiums become prohibitively expensive, forcing most policyholders to drop coverage before a claim is ever paid.</p>
       </div>
@@ -163,7 +158,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       <div className={cardClass}>
         <h4 className={titleClass}>IUL 0% Floor vs. S&P 500 (Historical Example)</h4>
         <div className="h-[300px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <BarChart data={data} margin={{ top: 6, right: 10, left: 10, bottom: 10 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
               <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#64748b' }} />
@@ -180,7 +175,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
               </Bar>
               <Bar dataKey="iul" name="IUL (0% Floor / 12% Cap)" fill="#6d9b4c" radius={[2, 2, 0, 0]} />
             </BarChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <p className={footnoteClass}>Illustrative comparison of calendar-year S&P 500 returns versus a hypothetical 0% floor / 12% cap index crediting rule (before policy charges).</p>
       </div>
@@ -199,7 +194,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       <div className={cardClass}>
         <h4 className={titleClass}>The "Safety Net" Gap: Traditional Savings vs. IUL Death Benefit</h4>
         <div className="h-[300px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <BarChart data={data} margin={{ top: 6, right: 10, left: 16, bottom: 22 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
               <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#64748b' }} label={{ value: 'Year', position: 'insideBottom', offset: -12, fontSize: 12, fill: '#64748b' }} />
@@ -212,7 +207,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
               <Bar dataKey="savings" name="Traditional Savings" fill="#94a3b8" radius={[2, 2, 0, 0]} />
               <Bar dataKey="iul" name="IUL Death Benefit" fill="#6d9b4c" radius={[2, 2, 0, 0]} />
             </BarChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <p className={footnoteClass}>IUL provides an immediate tax-free family safety net from day one—coverage that traditional savings takes decades to accumulate.</p>
       </div>
@@ -237,7 +232,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       <div className={cardClass}>
         <h4 className={titleClass}>U.S. Historical Top Marginal Tax Rates</h4>
         <div className="h-[290px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart data={data} margin={{ top: 10, right: 12, left: 10, bottom: 10 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
               <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#64748b' }} />
@@ -248,7 +243,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
               />
               <Line type="stepAfter" dataKey="rate" stroke="#363636" strokeWidth={2.5} dot={{ r: 3.5, fill: '#ffffff', stroke: '#363636', strokeWidth: 2 }} />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <p className={footnoteClass}>Current marginal rates remain low relative to the past century of U.S. tax history.</p>
       </div>
@@ -267,7 +262,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       <div className={cardClass}>
         <h4 className={titleClass}>The Asymmetric Math of Market Losses</h4>
         <div className="h-[290px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <BarChart data={data} layout="vertical" margin={{ top: 10, right: 20, left: 16, bottom: 22 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
               <XAxis type="number" tick={{ fontSize: 12, fill: '#64748b' }} label={{ value: 'Gain Needed to Break Even (%)', position: 'insideBottom', offset: -12, fontSize: 12, fill: '#64748b' }} />
@@ -278,7 +273,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
               />
               <Bar dataKey="recovery" name="Gain Needed to Break Even" fill="#dc2626" radius={[0, 3, 3, 0]} />
             </BarChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <p className={footnoteClass}>A 50% loss requires a 100% gain just to get back to zero. An IUL's 0% index floor prevents negative index crediting years.</p>
       </div>
@@ -327,7 +322,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       <div className={cardClass}>
         <h4 className={titleClass}>Historical S&P 500 Price Index</h4>
         <div className="h-[290px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart data={data} margin={{ top: 10, right: 12, left: 10, bottom: 22 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
               <XAxis dataKey="year" minTickGap={30} tick={{ fontSize: 12, fill: '#64748b' }} label={{ value: 'Year', position: 'insideBottom', offset: -12, fontSize: 12, fill: '#64748b' }} />
@@ -338,7 +333,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
               />
               <Line type="linear" dataKey="value" stroke="#363636" strokeWidth={2} dot={false} activeDot={{ r: 5, fill: '#6d9b4c' }} />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <p className={footnoteClass}>Long-term upward movement punctuated by sharp drawdowns—yet the index has never stayed flat or negative for more than three consecutive years.</p>
       </div>
@@ -369,7 +364,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       <div className={cardClass}>
         <h4 className={titleClass}>10-Year U.S. Treasury Yield (Last 50 Years)</h4>
         <div className="h-[290px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart data={data} margin={{ top: 10, right: 12, left: 10, bottom: 22 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
               <XAxis dataKey="year" minTickGap={30} tick={{ fontSize: 12, fill: '#64748b' }} label={{ value: 'Year', position: 'insideBottom', offset: -12, fontSize: 12, fill: '#64748b' }} />
@@ -380,7 +375,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
               />
               <Line type="linear" dataKey="rate" stroke="#6d9b4c" strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <p className={footnoteClass}>Even across a 40-year multi-generational decline in interest rates, yields never stayed at zero.</p>
       </div>
@@ -483,7 +478,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       <div className={cardClass}>
         <h4 className={titleClass}>Cumulative Internal Expenses: Commission vs. Correct Design</h4>
         <div className="h-[300px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <BarChart data={data} margin={{ top: 6, right: 10, left: 16, bottom: 10 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
               <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748b' }} />
@@ -496,7 +491,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
               <Bar dataKey="commission" name="Commission-Driven Design" fill="#dc2626" radius={[2, 2, 0, 0]} />
               <Bar dataKey="correct" name="Correct (Max-Efficient) Design" fill="#6d9b4c" radius={[2, 2, 0, 0]} />
             </BarChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <p className={footnoteClass}>Correct max-efficient policy design cuts cumulative fee drag by over 50%, keeping more dollars compounding inside the policy.</p>
       </div>
@@ -515,7 +510,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       <div className={cardClass}>
         <h4 className={titleClass}>Account Value Growth: The Cost of Improper Design</h4>
         <div className="h-[300px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <AreaChart data={data} margin={{ top: 6, right: 15, left: 16, bottom: 22 }}>
               <defs>
                 <linearGradient id="colorCorrect" x1="0" y1="0" x2="0" y2="1">
@@ -538,7 +533,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
               <Area type="monotone" dataKey="correct" name="Correct Design" stroke="#6d9b4c" fillOpacity={1} fill="url(#colorCorrect)" strokeWidth={2.5} />
               <Area type="monotone" dataKey="commission" name="Commission Design" stroke="#dc2626" fillOpacity={1} fill="url(#colorCommission)" strokeWidth={2} strokeDasharray="4 4" />
             </AreaChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <p className={footnoteClass}>Proper policy architecture produces $158k+ more cash value over 20 years despite lower total out-of-pocket premiums.</p>
       </div>
@@ -571,7 +566,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       <div className={cardClass}>
         <h4 className={titleClass}>Actual Performance vs. Original 2008 Illustration</h4>
         <div className="h-[300px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <AreaChart data={data} margin={{ top: 6, right: 15, left: 16, bottom: 16 }}>
               <defs>
                 <linearGradient id="colorActual" x1="0" y1="0" x2="0" y2="1">
@@ -590,7 +585,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
               <Area type="monotone" dataKey="actual" name="Actual Cash Value" stroke="#6d9b4c" fillOpacity={1} fill="url(#colorActual)" strokeWidth={2.5} />
               <Area type="monotone" dataKey="illustrated" name="Original Illustration (5.95%)" stroke="#64748b" fillOpacity={0} strokeDasharray="5 5" strokeWidth={2} />
             </AreaChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <p className={footnoteClass}>Despite starting with two consecutive 0% years during the 2008 crash, actual cash value moved ahead of projections by year three.</p>
       </div>
@@ -623,7 +618,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
       <div className={cardClass}>
         <h4 className={titleClass}>Annual Index Interest Credits (2008–2026)</h4>
         <div className="h-[290px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 10 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
               <XAxis dataKey="year" tick={{ fontSize: 11, fill: '#64748b' }} />
@@ -638,7 +633,7 @@ const ArticleChart = ({ type }: { type: string; key?: React.Key }) => {
                 ))}
               </Bar>
             </BarChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <p className={footnoteClass}>Six years of 0% index credits were offset by strong positive years—without ever losing prior gains to market drawdowns.</p>
       </div>
@@ -698,7 +693,7 @@ interface EducationItem {
   keyPoints?: string[];
 }
 
-function EducationCard({ item, onOpen }: { item: EducationItem; onOpen: (id: number) => void }) {
+function EducationCard({ item }: { item: EducationItem }) {
   return (
     <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md focus-within:ring-2 focus-within:ring-inset focus-within:ring-primary dark:border-slate-700 dark:bg-slate-800">
       <div className="aspect-[2/1] relative overflow-hidden">
@@ -749,13 +744,8 @@ function EducationCard({ item, onOpen }: { item: EducationItem; onOpen: (id: num
           {item.description}
         </p>
         <a
-          href={`?nav=Education&education=${item.id}`}
+          href={pathFor('Education', item.id)}
           aria-label={item.title}
-          onClick={(event) => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            onOpen(item.id);
-          }}
           className="mt-auto flex items-center text-[#4a6f3c] dark:text-primary font-bold text-sm gap-2 after:absolute after:inset-0"
         >
           <span>{item.type === 'video' ? 'Watch Video' : item.videoUrl ? 'Watch & Read' : 'Read Article'}</span>
@@ -766,7 +756,7 @@ function EducationCard({ item, onOpen }: { item: EducationItem; onOpen: (id: num
   );
 }
 
-const EDUCATION_CONTENT: EducationItem[] = [
+export const EDUCATION_CONTENT: EducationItem[] = [
   {
     id: 1,
     title: "The Evolution of Indexed Universal Life",
@@ -1216,7 +1206,7 @@ If you want to talk about bad timing, this specific policy started off perfectly
 
 Almost immediately after his first premium payment, the Great Recession hit, and the global stock market completely crashed. Because the market plummeted, the client received two consecutive years of a 0% index return.
 
-If you were to lay his [actual policy statements](https://www.iulsuccessstories.com/?nav=Stories&story=2) side-by-side with the original illustration—which assumed a steady, positive 5.95% return every single year—he had fallen far behind the plan right out of the gate.
+If you were to lay his [actual policy statements](story:2) side-by-side with the original illustration—which assumed a steady, positive 5.95% return every single year—he had fallen far behind the plan right out of the gate.
 
 ![image](/picture/IUL-Year2.jpg|Detailed view of the policy statement's early years performance.)
 
@@ -1250,7 +1240,7 @@ Because the policy wasn't suffocating under the weight of massive, commission-dr
 
 ### The Final Verdict
 
-Today, this [19-year-old policy](https://www.iulsuccessstories.com/?nav=Stories&story=2) stands as undeniable proof. You don't have to rely on blind trust or empty marketing promises to believe in Indexed Universal Life.
+Today, this [19-year-old policy](story:2) stands as undeniable proof. You don't have to rely on blind trust or empty marketing promises to believe in Indexed Universal Life.
 
 When you strip away the arbitrarily huge death benefits and build an IUL the right way—maximizing the cash value and minimizing the fees—it operates exactly as expected. It protects you from market crashes, captures upside growth, and serves as the ultimate financial fortress for your family.
 `
@@ -1573,7 +1563,7 @@ EDUCATION_CONTENT.push(IUL_GUARANTEES_ARTICLE);
 EDUCATION_CONTENT.push(AVERAGE_RETURN_ARTICLE);
 EDUCATION_CONTENT.push(HEDGING_ARTICLE);
 
-  const STORIES: SuccessStory[] = [
+export const STORIES: SuccessStory[] = [
   { 
     id: 1, 
     title: "$600k Premium Paid with $65,437", 
@@ -2671,7 +2661,7 @@ const ScrollVideoPlayer = ({ src, alt }: { src: string; alt: string }) => {
   );
 };
 
-export default function App() {
+export default function App({ page }: { page: Page }) {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -2690,17 +2680,25 @@ export default function App() {
   const [syncedCard7Data, setSyncedCard7Data] = useState<any>(null);
 
   useEffect(() => {
-    const unsubscribe = initAuth(
-      (user, token) => {
-        setGoogleUser(user);
-        setGoogleToken(token);
-      },
-      () => {
-        setGoogleUser(null);
-        setGoogleToken(null);
-      }
-    );
-    return () => unsubscribe();
+    let active = true;
+    let unsubscribe: (() => void) | undefined;
+    import('./utils/firebaseAuth').then(({ initAuth }) => {
+      if (!active) return;
+      unsubscribe = initAuth(
+        (user, token) => {
+          setGoogleUser(user);
+          setGoogleToken(token);
+        },
+        () => {
+          setGoogleUser(null);
+          setGoogleToken(null);
+        }
+      );
+    }).catch(error => console.warn('Google authentication unavailable', error));
+    return () => {
+      active = false;
+      unsubscribe?.();
+    };
   }, []);
 
   const storiesWithSync = useMemo(() => {
@@ -2723,9 +2721,9 @@ export default function App() {
     story.title.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const [activeNav, setActiveNav] = useState("Home");
-  const [selectedStoryId, setSelectedStoryId] = useState<number | null>(null);
-  const [selectedEducationId, setSelectedEducationId] = useState<number | null>(null);
+  const activeNav = page.nav;
+  const selectedStoryId = page.storyId ?? null;
+  const selectedEducationId = page.educationId ?? null;
 
   const [pixelId, setPixelId] = useState<string | null>(null);
 
@@ -2767,58 +2765,6 @@ export default function App() {
     };
     initClientPixel();
   }, []);
-
-  const isPopStateRef = useRef(false);
-
-  // URL Deep Linking & PopState logic
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const navParam = params.get('nav');
-    const storyParam = params.get('story');
-    const educationParam = params.get('education');
-
-    if (navParam) setActiveNav(navParam);
-    if (storyParam) setSelectedStoryId(parseInt(storyParam));
-    if (educationParam) setSelectedEducationId(parseInt(educationParam));
-
-    // Listen to browser back/forward buttons
-    const handlePopState = () => {
-      isPopStateRef.current = true;
-      const currentParams = new URLSearchParams(window.location.search);
-      const currentNav = currentParams.get('nav') || "Home";
-      const currentStory = currentParams.get('story');
-      const currentEducation = currentParams.get('education');
-
-      setActiveNav(currentNav);
-      setSelectedStoryId(currentStory ? parseInt(currentStory) : null);
-      setSelectedEducationId(currentEducation ? parseInt(currentEducation) : null);
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => {
-      window.removeEventListener('popstate', handlePopState);
-    };
-  }, []);
-
-  // Update URL history when navigation state changes
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (activeNav !== "Home") params.set('nav', activeNav);
-    if (selectedStoryId !== null) params.set('story', selectedStoryId.toString());
-    if (selectedEducationId !== null) params.set('education', selectedEducationId.toString());
-    
-    const searchString = params.toString();
-    const newUrl = `${window.location.pathname}${searchString ? '?' + searchString : ''}`;
-    
-    const currentSearch = window.location.search;
-    const isSameUrl = currentSearch === (searchString ? '?' + searchString : '');
-
-    if (isPopStateRef.current) {
-      isPopStateRef.current = false;
-    } else if (!isSameUrl) {
-      window.history.pushState({}, '', newUrl);
-    }
-  }, [activeNav, selectedStoryId, selectedEducationId]);
 
   const lastTrackedEventRef = useRef<Map<string, number>>(new Map());
 
@@ -2928,23 +2874,19 @@ export default function App() {
   ];
 
   const HowItWorksPage = () => {
-    useEffect(() => {
-      window.scrollTo(0, 0);
-    }, []);
-
     return (
       <div className="bg-[#F9F9F9] dark:bg-slate-900 min-h-screen pt-24 pb-32">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-20">
             <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               className="text-5xl md:text-6xl font-bold mb-6 text-slate-900 dark:text-white"
             >
               How it <span className="text-primary">Works</span>
             </motion.h1>
             <motion.p 
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
               className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed"
@@ -2956,7 +2898,7 @@ export default function App() {
           <div className="space-y-24">
             {/* Step 1 */}
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="flex flex-col md:flex-row gap-12 items-center"
@@ -2992,7 +2934,7 @@ export default function App() {
 
             {/* Step 2 */}
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="flex flex-col md:flex-row-reverse gap-12 items-center"
@@ -3025,7 +2967,7 @@ export default function App() {
 
             {/* Step 3 */}
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="flex flex-col md:flex-row gap-12 items-center"
@@ -3053,7 +2995,7 @@ export default function App() {
 
             {/* Step 4 */}
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="flex flex-col md:flex-row-reverse gap-12 items-center"
@@ -3087,7 +3029,7 @@ export default function App() {
 
           {/* CTA Section */}
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mt-32 text-center bg-white dark:bg-slate-800 rounded-[3rem] p-12 md:p-20 shadow-xl border border-slate-100 dark:border-slate-700"
@@ -3097,18 +3039,18 @@ export default function App() {
               Now that you understand our process, explore our library of real-life success stories to see these principles in action.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <button 
-                onClick={() => setActiveNav("Stories")}
+              <a
+                href={pathFor("Stories")}
                 className="stitch-button bg-primary text-white"
               >
                 Explore Success Stories
-              </button>
-              <button 
-                onClick={() => setActiveNav("Education")}
+              </a>
+              <a
+                href={pathFor("Education")}
                 className="stitch-button bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-600"
               >
                 Learn More in Education
-              </button>
+              </a>
             </div>
           </motion.div>
         </div>
@@ -3443,7 +3385,6 @@ export default function App() {
     }, [selectedItem]);
 
     useEffect(() => {
-      window.scrollTo(0, 0);
       setReadingProgress(0);
       setActiveSectionId('article-intro');
     }, [selectedEducationId]);
@@ -3502,67 +3443,24 @@ export default function App() {
             const linkText = match[1];
             const linkUrl = match[2];
 
-            if (linkUrl.startsWith('nav:')) {
-              const navName = linkUrl.replace('nav:', '');
-              parts.push(
-                <button
-                  key={match.index}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveNav(navName);
-                    setSelectedEducationId(null);
-                    setSelectedStoryId(null);
-                    window.scrollTo(0, 0);
-                  }}
-                  className="text-[#4A6F3C] dark:text-primary hover:underline font-semibold transition-colors cursor-pointer inline"
-                >
-                  {linkText}
-                </button>
-              );
-            } else if (linkUrl === '/calculator' || linkUrl === '#calculator' || linkUrl === '/#calculator') {
-              parts.push(
-                <button
-                  key={match.index}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveNav("Calculator");
-                    setSelectedEducationId(null);
-                    setSelectedStoryId(null);
-                    window.scrollTo(0, 0);
-                  }}
-                  className="text-[#4A6F3C] dark:text-primary hover:underline font-semibold transition-colors cursor-pointer inline"
-                >
-                  {linkText}
-                </button>
-              );
-            } else if (linkUrl.startsWith('article:')) {
-              const articleId = parseInt(linkUrl.replace('article:', ''), 10);
-              parts.push(
-                <button
-                  key={match.index}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedEducationId(articleId);
-                    window.scrollTo(0, 0);
-                  }}
-                  className="text-[#4A6F3C] dark:text-primary hover:underline font-semibold transition-colors cursor-pointer inline"
-                >
-                  {linkText}
-                </button>
-              );
-            } else {
-              parts.push(
-                <a
-                  key={match.index}
-                  href={linkUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#4A6F3C] dark:text-primary hover:underline font-semibold transition-colors"
-                >
-                  {linkText}
-                </a>
-              );
-            }
+            const [kind, value] = linkUrl.split(':');
+            const href = kind === 'nav' ? pathFor(value)
+              : kind === 'article' ? pathFor('Education', Number(value))
+              : kind === 'story' ? pathFor('Stories', Number(value))
+              : ['/calculator', '#calculator', '/#calculator'].includes(linkUrl) ? pathFor('Calculator')
+              : linkUrl;
+            const external = /^https?:/.test(href);
+            parts.push(
+              <a
+                key={match.index}
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                className="text-[#4A6F3C] dark:text-primary hover:underline font-semibold transition-colors"
+              >
+                {linkText}
+              </a>
+            );
           }
 
           lastIndex = combinedRegex.lastIndex;
@@ -3587,13 +3485,6 @@ export default function App() {
           : selectedItem.videoUrl
         : null;
 
-      const scrollToTocSection = (id: string) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      };
-
       return (
         <div className="min-h-screen bg-white dark:bg-slate-950">
           {/* Thin Reading Progress Bar pinned right below sticky site header */}
@@ -3610,14 +3501,13 @@ export default function App() {
               {/* Top Breadcrumb & Share Row */}
               <div className="flex items-center justify-between gap-4 mb-5">
                 <div className="flex items-center gap-2 text-xs sm:text-[13px] text-slate-500 dark:text-slate-400">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedEducationId(null)}
+                  <a
+                    href={pathFor("Education")}
                     className="inline-flex items-center gap-1.5 font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                   >
                     <ArrowRight size={14} className="rotate-180" />
                     <span>Education</span>
-                  </button>
+                  </a>
                   <span className="text-slate-300 dark:text-slate-600">/</span>
                   <span className="px-2 py-0.5 rounded bg-[#EEF5E9] dark:bg-primary/15 text-[#4A6F3C] dark:text-primary border border-[#D5E6C8] dark:border-primary/30 text-[11px] font-bold uppercase tracking-wider">
                     {selectedItem.category}
@@ -3708,9 +3598,8 @@ export default function App() {
                     const isActive = activeSectionId === heading.id;
                     return (
                       <li key={heading.id}>
-                        <button
-                          type="button"
-                          onClick={() => scrollToTocSection(heading.id)}
+                        <a
+                          href={'#' + heading.id}
                           className={`block w-full text-left pl-3.5 py-1.5 -ml-[1px] border-l-2 text-[13px] leading-snug transition-colors cursor-pointer ${
                             isActive
                               ? 'border-primary text-slate-900 dark:text-white font-semibold'
@@ -3718,7 +3607,7 @@ export default function App() {
                           }`}
                         >
                           {heading.label}
-                        </button>
+                        </a>
                       </li>
                     );
                   })}
@@ -3731,19 +3620,13 @@ export default function App() {
                   <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-2.5">
                     Compare these concepts against {storiesWithSync.length} actual in-force IUL policies tracked year by year.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveNav("Stories");
-                      setSelectedEducationId(null);
-                      setSelectedStoryId(null);
-                      window.scrollTo(0, 0);
-                    }}
+                  <a
+                    href={pathFor("Stories")}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#4A6F3C] dark:text-primary hover:underline cursor-pointer"
                   >
                     <span>View Case Studies</span>
                     <ArrowRight size={12} />
-                  </button>
+                  </a>
                 </div>
               </aside>
 
@@ -3894,12 +3777,8 @@ export default function App() {
                   {(prevArticle || nextArticle) && (
                     <div className={`grid grid-cols-1 ${prevArticle && nextArticle ? 'sm:grid-cols-2' : ''} gap-3.5`}>
                       {prevArticle && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelectedEducationId(prevArticle.id);
-                            window.scrollTo(0, 0);
-                          }}
+                        <a
+                          href={pathFor("Education", prevArticle.id)}
                           className="group text-left p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary hover:bg-[#F8F9FA] dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
                         >
                           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1">
@@ -3912,16 +3791,12 @@ export default function App() {
                           <div className="text-xs text-slate-500 mt-1">
                             {prevArticle.category} · {prevArticle.duration}
                           </div>
-                        </button>
+                        </a>
                       )}
 
                       {nextArticle && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelectedEducationId(nextArticle.id);
-                            window.scrollTo(0, 0);
-                          }}
+                        <a
+                          href={pathFor("Education", nextArticle.id)}
                           className="group text-left p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary hover:bg-[#F8F9FA] dark:hover:bg-slate-800/70 transition-colors cursor-pointer flex items-center justify-between gap-4"
                         >
                           <div>
@@ -3936,7 +3811,7 @@ export default function App() {
                             </div>
                           </div>
                           <ArrowRight size={18} className="text-[#4A6F3C] dark:text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                        </button>
+                        </a>
                       )}
                     </div>
                   )}
@@ -3952,30 +3827,18 @@ export default function App() {
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveNav("Stories");
-                          setSelectedEducationId(null);
-                          setSelectedStoryId(null);
-                          window.scrollTo(0, 0);
-                        }}
+                      <a
+                        href={pathFor("Stories")}
                         className="px-4 py-2 rounded bg-[#4A6F3C] hover:bg-[#3d5d31] text-white text-sm font-semibold transition-colors cursor-pointer"
                       >
                         Explore Case Studies
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveNav("Contact");
-                          setSelectedEducationId(null);
-                          setSelectedStoryId(null);
-                          window.scrollTo(0, 0);
-                        }}
+                      </a>
+                      <a
+                        href={pathFor("Contact")}
                         className="px-4 py-2 rounded bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-sm font-semibold transition-colors cursor-pointer"
                       >
                         Share Feedback
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -4005,7 +3868,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
               {EDUCATION_CONTENT.map((item) => (
-                <EducationCard key={item.id} item={item} onOpen={setSelectedEducationId} />
+                <EducationCard key={item.id} item={item} />
               ))}
             </div>
           </div>
@@ -4015,17 +3878,13 @@ export default function App() {
   };
 
   const CaseStudyPage = ({ story }: { story: SuccessStory }) => {
-    useEffect(() => {
-      window.scrollTo(0, 0);
-    }, []);
-
     const [isSyncing, setIsSyncing] = useState(false);
     const [syncMessage, setSyncMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
     const handleLogin = async () => {
       try {
         setSyncMessage(null);
-        const result = await googleSignIn();
+        const result = await (await import('./utils/firebaseAuth')).googleSignIn();
         if (result) {
           setGoogleUser(result.user);
           setGoogleToken(result.accessToken);
@@ -4038,7 +3897,7 @@ export default function App() {
 
     const handleLogout = async () => {
       try {
-        await logout();
+        await (await import('./utils/firebaseAuth')).logout();
         setGoogleUser(null);
         setGoogleToken(null);
         setSyncMessage(null);
@@ -4053,7 +3912,7 @@ export default function App() {
       setSyncMessage(null);
       try {
         const spreadsheetId = "1NonnSuEzBlB5oWTNj3-u7ExHzVfLy5yIITFJX17ttL8";
-        const freshData = await fetchSpreadsheetValues(spreadsheetId, googleToken);
+        const freshData = await (await import('./utils/firebaseAuth')).fetchSpreadsheetValues(spreadsheetId, googleToken);
         setSyncedCard7Data(freshData);
         setSyncMessage({ type: 'success', text: "Successfully synchronized Card #7 with the tracking spreadsheet!" });
       } catch (err: any) {
@@ -4067,7 +3926,7 @@ export default function App() {
     return (
       <PolicyReport
         story={story}
-        onBack={() => setSelectedStoryId(null)}
+        backHref={pathFor("Stories")}
         shareButton={
           <CopyLinkButton
             nav="Stories"
@@ -4127,7 +3986,7 @@ export default function App() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence initial={false} mode="popLayout">
               {displayStories.map((story, index) => (
                 <motion.div
                   layout
@@ -4170,13 +4029,13 @@ export default function App() {
                     </div>
                   </div>
 
-                  <button 
-                    onClick={() => setSelectedStoryId(story.id)}
+                  <a
+                    href={pathFor("Stories", story.id)}
                     className="rounded-md w-full py-4 bg-slate-50 dark:bg-slate-800 group-hover:bg-primary group-hover:text-slate-950 font-bold transition-colors flex items-center justify-center gap-2 border border-slate-100 dark:border-slate-700 cursor-pointer"
                   >
-                    View Full Case Study
+                    View Full Case Study<span className="sr-only"> for {story.title}</span>
                     <ChevronRight size={18} />
-                  </button>
+                  </a>
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -4184,16 +4043,13 @@ export default function App() {
 
           {isHome && filteredStories.length > 9 && (
             <div className="mt-8 text-center">
-              <button 
-                onClick={() => {
-                  setActiveNav("Stories");
-                  window.scrollTo(0, 0);
-                }}
+              <a
+                href={pathFor("Stories")}
                 className="rounded-md bg-primary px-5 py-3 font-bold text-slate-950 inline-flex items-center gap-2 group cursor-pointer hover:bg-[#98c47a]"
               >
                 See More Stories
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-              </button>
+              </a>
             </div>
           )}
 
@@ -4241,13 +4097,6 @@ export default function App() {
       });
     };
 
-    const openEducation = (id: number | null) => {
-      setSelectedStoryId(null);
-      setSelectedEducationId(id);
-      setActiveNav("Education");
-      window.scrollTo(0, 0);
-    };
-
     const arrowClass = "flex size-11 items-center justify-center rounded-md border border-slate-300 transition-colors enabled:cursor-pointer enabled:hover:border-primary enabled:hover:text-[#4a6f3c] disabled:opacity-35 dark:border-slate-600 dark:enabled:hover:text-primary";
 
     return (
@@ -4263,13 +4112,13 @@ export default function App() {
               </p>
             </div>
             <div className="flex shrink-0 items-center justify-between gap-3 md:gap-5">
-              <button
-                onClick={() => openEducation(null)}
+              <a
+                href={pathFor("Education")}
                 className="group inline-flex min-h-11 cursor-pointer items-center gap-2 text-left text-sm font-bold text-[#4a6f3c] hover:underline dark:text-primary"
               >
                 Education Library
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-              </button>
+              </a>
               <div className="flex gap-2">
                 <button aria-label="Previous article" onClick={() => scroll('left')} disabled={!canScrollLeft} className={arrowClass}>
                   <ArrowRight size={20} className="rotate-180" />
@@ -4288,7 +4137,7 @@ export default function App() {
           >
             {EDUCATION_CONTENT.map((item) => (
               <div key={item.id} className="min-w-0 snap-start">
-                <EducationCard item={item} onOpen={openEducation} />
+                <EducationCard item={item} />
               </div>
             ))}
           </div>
@@ -4374,12 +4223,7 @@ export default function App() {
             {storiesWithSync.map((story) => (
               <div 
                 key={story.id}
-                onClick={() => {
-                  setSelectedStoryId(story.id);
-                  setActiveNav("Stories");
-                  window.scrollTo(0, 0);
-                }}
-                className="story-highlight-card flex-shrink-0 w-[calc(100%-2rem)] sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] snap-start group cursor-pointer"
+                className="story-highlight-card relative flex-shrink-0 w-[calc(100%-2rem)] sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.33rem)] snap-start group cursor-pointer"
               >
                 <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-500 h-full flex flex-col">
                   <div className="flex justify-between items-start mb-6">
@@ -4391,7 +4235,7 @@ export default function App() {
                         nav="Stories" 
                         storyId={story.id} 
                         iconOnly 
-                        className="!p-0 border-none hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" 
+                        className="relative z-10 !p-0 border-none hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400"
                       />
                       <div className="text-2xl font-bold text-primary">
                         {story.return}
@@ -4414,27 +4258,23 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="mt-auto flex items-center justify-center gap-2 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 group-hover:bg-primary group-hover:text-white font-bold transition-all border border-slate-100 dark:border-slate-700">
-                    View Case Study
+                  <a href={pathFor("Stories", story.id)} className="after:absolute after:inset-0 mt-auto flex items-center justify-center gap-2 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 group-hover:bg-primary group-hover:text-white font-bold transition-all border border-slate-100 dark:border-slate-700">
+                    View Case Study<span className="sr-only"> for {story.title}</span>
                     <ChevronRight size={18} />
-                  </div>
+                  </a>
                 </div>
               </div>
             ))}
           </div>
 
           <div className="mt-12 text-center">
-            <button 
-              onClick={() => {
-                setActiveNav("Stories");
-                setSelectedStoryId(null);
-                window.scrollTo(0, 0);
-              }}
+            <a
+              href={pathFor("Stories")}
               className="stitch-button bg-[#363636] text-white inline-flex items-center gap-3 shadow-xl"
             >
               See All Case Studies
               <ArrowRight size={20} />
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -4456,10 +4296,6 @@ export default function App() {
     const [floorRate, setFloorRate] = useState<number>(0);
     const [rollingYears, setRollingYears] = useState<number>(20);
     const [customStartDate, setCustomStartDate] = useState<string>("1990-01-01");
-
-    useEffect(() => {
-      window.scrollTo(0, 0);
-    }, []);
 
     // Date Helper matching workbook index mapping
     const addYears = (isoDate: string, years: number): string => {
@@ -4700,6 +4536,8 @@ export default function App() {
       return (
         <div className="py-24 bg-[#F8FAFC] dark:bg-slate-950 min-h-screen flex items-center justify-center">
           <div className="text-center p-8 glass-card rounded-3xl max-w-sm mx-auto">
+            <h1 className="text-2xl font-bold mb-3">IUL and Roth Conversion Calculators</h1>
+            <p className="text-slate-600 mb-6">Explore historical index credits with different caps, floors and participation rates, or compare Roth conversion scenarios.</p>
             <div className="relative w-16 h-16 mx-auto mb-6">
               <span className="absolute inset-0 border-4 border-primary/25 rounded-full" />
               <span className="absolute inset-0 border-4 border-primary border-t-transparent rounded-full animate-spin" />
@@ -4774,7 +4612,7 @@ export default function App() {
               {/* Header */}
               <div className="text-center mb-16">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/15 text-primary text-xs font-bold mb-6 dark:bg-primary/20"
             >
@@ -5287,7 +5125,7 @@ export default function App() {
 
             {results && results.chartDataPoints && results.chartDataPoints.length > 0 ? (
               <div className="h-96 w-full pt-4">
-                <ResponsiveContainer width="100%" height="100%">
+                <ChartContainer>
                   <LineChart
                     data={results.chartDataPoints}
                     margin={{ top: 5, right: 10, left: -20, bottom: 5 }}
@@ -5340,7 +5178,7 @@ export default function App() {
                       className="text-slate-400 dark:text-slate-600"
                     />
                   </LineChart>
-                </ResponsiveContainer>
+                </ChartContainer>
               </div>
             ) : (
               <div className="h-64 flex items-center justify-center text-slate-500">
@@ -5471,7 +5309,7 @@ export default function App() {
 
           {status === 'success' ? (
             <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               className="bg-primary/10 border border-primary/20 p-12 rounded-[3rem] text-center"
             >
@@ -5560,7 +5398,7 @@ export default function App() {
       <header className="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex justify-between items-center h-20">
-            <div className="flex items-center gap-3">
+            <a href={pathFor("Home")} className="flex items-center gap-3">
               <div className="relative w-10 h-10 flex items-center justify-center">
                 <Shield className="absolute inset-0 text-primary" size={40} strokeWidth={1.5} />
                 <TrendingUp className="relative text-primary mb-1" size={18} strokeWidth={2.5} />
@@ -5568,17 +5406,13 @@ export default function App() {
               <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                 IUL<span className="text-primary">Success</span><span className="text-black dark:text-white">Stories</span>
               </span>
-            </div>
-            
+            </a>
+
             <nav className="hidden md:flex items-center gap-8">
               {navItems.map((item) => (
-                <button 
+                <a
                   key={item.label}
-                  onClick={() => {
-                    setActiveNav(item.label);
-                    setSelectedStoryId(null);
-                    setSelectedEducationId(null);
-                  }}
+                  href={pathFor(item.label)}
                   className={`text-sm font-semibold transition-all cursor-pointer ${
                     activeNav === item.label 
                       ? 'text-primary' 
@@ -5586,12 +5420,14 @@ export default function App() {
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               ))}
             </nav>
 
             <button 
               className="md:hidden p-2 text-slate-900 dark:text-white"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -5610,20 +5446,15 @@ export default function App() {
             >
               <div className="flex flex-col gap-4">
                 {navItems.map((item) => (
-                  <button 
+                  <a
                     key={item.label}
                     className={`text-lg font-semibold text-left cursor-pointer ${
                       activeNav === item.label ? 'text-primary' : 'text-slate-600 dark:text-slate-400'
                     }`}
-                    onClick={() => {
-                      setActiveNav(item.label);
-                      setSelectedStoryId(null);
-                      setSelectedEducationId(null);
-                      setIsMenuOpen(false);
-                    }}
+                    href={pathFor(item.label)}
                   >
                     {item.label}
-                  </button>
+                  </a>
                 ))}
               </div>
             </motion.div>
@@ -5636,7 +5467,7 @@ export default function App() {
           <ErrorBoundary
             fallbackTitle="Unable to load Case Study"
             fallbackMessage="An error occurred while loading this story. You can return to all stories or try again."
-            onReset={() => setSelectedStoryId(null)}
+            onReset={() => window.location.assign(pathFor("Stories"))}
           >
             <CaseStudyPage story={storiesWithSync.find(s => s.id === selectedStoryId)!} />
           </ErrorBoundary>
@@ -5653,19 +5484,19 @@ export default function App() {
                     Indexed Universal Life (IUL) isn't just theory. See how real people are using these policies to build wealth, protect their families, and secure their future.
                   </p>
                   <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 min-[900px]:justify-start">
-                    <button
-                      onClick={() => setActiveNav("Stories")}
+                    <a
+                      href={pathFor("Stories")}
                       className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-primary px-4 text-sm font-bold text-slate-950 transition-colors hover:bg-[#98c47a] sm:px-5 sm:text-base"
                     >
                       Explore Stories
                       <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
-                    </button>
-                    <button
-                      onClick={() => setActiveNav("How it Works")}
-                      className="min-h-11 cursor-pointer text-sm font-semibold underline decoration-white/50 underline-offset-4 hover:decoration-white sm:text-base"
+                    </a>
+                    <a
+                      href={pathFor("How it Works")}
+                      className="inline-flex items-center min-h-11 cursor-pointer text-sm font-semibold underline decoration-white/50 underline-offset-4 hover:decoration-white sm:text-base"
                     >
                       How it Works
-                    </button>
+                    </a>
                   </div>
                 </div>
 
@@ -5687,7 +5518,7 @@ export default function App() {
           <ErrorBoundary
             fallbackTitle="Unable to load Education Content"
             fallbackMessage="An error occurred while loading this article. You can try again or return to the main list."
-            onReset={() => setSelectedEducationId(null)}
+            onReset={() => window.location.assign(pathFor("Education"))}
           >
             <EducationPage />
           </ErrorBoundary>
@@ -5703,13 +5534,13 @@ export default function App() {
                     Compare the actual performance of Indexed Universal Life policies with their original illustrations, year by year.
                   </p>
                 </div>
-                <button
-                  onClick={() => setActiveNav("How it Works")}
+                <a
+                  href={pathFor("How it Works")}
                   className="group inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-md border border-white/40 px-5 text-sm font-semibold transition-colors hover:bg-white/10 sm:text-base"
                 >
                   How it Works
                   <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
-                </button>
+                </a>
               </div>
             </section>
 
@@ -5728,12 +5559,12 @@ export default function App() {
           <div className="py-32 text-center">
             <h2 className="text-3xl font-bold mb-4">{activeNav} Page</h2>
             <p className="text-slate-500">This section is coming soon.</p>
-            <button 
-              onClick={() => setActiveNav("Home")}
+            <a
+              href={pathFor("Home")}
               className="mt-8 text-primary font-bold hover:underline"
             >
               Back to Home
-            </button>
+            </a>
           </div>
         )}
 
@@ -5745,7 +5576,7 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="flex flex-col justify-between gap-4 py-6 md:flex-row md:items-center md:gap-10 md:py-8">
             <div className="max-w-xl">
-              <a href="/" className="mb-2 inline-flex items-center gap-2">
+              <a href={pathFor("Home")} className="mb-2 inline-flex items-center gap-2">
                 <span className="relative flex size-8 items-center justify-center">
                   <Shield className="absolute inset-0 text-primary" size={32} strokeWidth={1.5} />
                   <TrendingUp className="relative mb-0.5 text-primary" size={14} strokeWidth={2.5} />
@@ -5759,11 +5590,11 @@ export default function App() {
             <nav aria-label="Footer" className="grid shrink-0 grid-cols-2 gap-x-6 text-sm font-medium lg:grid-cols-3 lg:gap-x-10">
               {[
                 ['Home', '/'],
-                ['Success Stories', '?nav=Stories'],
-                ['IUL Education', '?nav=Education'],
-                ['How it Works', '?nav=How+it+Works'],
-                ['Calculator', '?nav=Calculator'],
-                ['Contact Us', '?nav=Contact']
+                ['Success Stories', pathFor('Stories')],
+                ['IUL Education', pathFor('Education')],
+                ['How it Works', pathFor('How it Works')],
+                ['Calculator', pathFor('Calculator')],
+                ['Contact Us', pathFor('Contact')]
               ].map(([label, href]) => (
                 <a key={href} href={href} className="flex min-h-10 items-center hover:text-primary hover:underline">
                   {label}

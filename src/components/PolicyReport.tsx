@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import {
-  Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Bar, CartesianGrid, ComposedChart, Legend, Line, Tooltip, XAxis, YAxis,
 } from 'recharts';
+import ChartContainer from './ChartContainer';
 import type { SuccessStory } from '../App';
 
 const sections = [
@@ -63,16 +64,14 @@ function ReportNavigation({ shareButton }: { shareButton: ReactNode }) {
       <div className={`${contentWidth} flex items-center justify-between gap-3`}>
         <nav aria-label="Story sections" className="flex w-full justify-between sm:w-auto sm:gap-8">
           {sections.map(({ id, label }) => (
-            <button
+            <a
+              href={`#${id}`}
               key={id}
               aria-current={current === id ? 'location' : undefined}
-              className="min-h-12 cursor-pointer border-b-2 border-transparent text-[13px] font-semibold text-slate-600 hover:text-[#4a6f3c] aria-[current=location]:border-[#4a6f3c] aria-[current=location]:text-[#4a6f3c] sm:min-h-14 sm:text-sm"
-              onClick={() => document.getElementById(id)?.scrollIntoView({
-                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-              })}
+              className="inline-flex items-center min-h-12 cursor-pointer border-b-2 border-transparent text-[13px] font-semibold text-slate-600 hover:text-[#4a6f3c] aria-[current=location]:border-[#4a6f3c] aria-[current=location]:text-[#4a6f3c] sm:min-h-14 sm:text-sm"
             >
               {label}
-            </button>
+            </a>
           ))}
         </nav>
         <div className="hidden sm:block">{shareButton}</div>
@@ -132,18 +131,21 @@ function Ledger({ rows, totals, actual }: {
   );
 }
 
-function AccumulationChart({ story }: { story: SuccessStory }) {
+export function accumulationPoints(story: SuccessStory) {
   const amount = (value?: string) => value ? Number(value.replace(/[$,]/g, '')) : null;
-  const singleYear = story.actualLedger?.length === 1;
-  const points = story.actualLedger?.map((row, index) => ({
+  return story.actualLedger?.map((row, index) => ({
     year: row.year,
     actual: amount(row.accum),
     illustrated: amount(story.illustratedLedger?.[index]?.accum),
   }));
+}
 
+function AccumulationChart({ story }: { story: SuccessStory }) {
+  const points = accumulationPoints(story);
+  const singleYear = points?.length === 1;
   return (
     <div className={`${surface} h-72 px-2 pt-3 pb-2 sm:h-80 sm:p-5`}>
-      <ResponsiveContainer width="100%" height="100%">
+      <ChartContainer>
         <ComposedChart data={points} margin={{ top: 6, right: 24, bottom: 4, left: 0 }}>
           <CartesianGrid vertical={false} stroke="#e2e8f0" />
           <XAxis dataKey="year" interval="preserveStartEnd" minTickGap={16} axisLine={false} tickLine={false} tickMargin={10} tick={{ fontSize: 12, fill: '#475569' }} />
@@ -166,14 +168,14 @@ function AccumulationChart({ story }: { story: SuccessStory }) {
             </>
           )}
         </ComposedChart>
-      </ResponsiveContainer>
+      </ChartContainer>
     </div>
   );
 }
 
-export default function PolicyReport({ story, onBack, shareButton }: {
+export default function PolicyReport({ story, backHref, shareButton }: {
   story: SuccessStory;
-  onBack: () => void;
+  backHref: string;
   shareButton: ReactNode;
 }) {
   const { details, actualLedger, illustratedLedger, deathClaim, policyYears } = story;
@@ -181,7 +183,7 @@ export default function PolicyReport({ story, onBack, shareButton }: {
     return (
       <section className={`${contentWidth} py-12`}>
         <h1 className={sectionTitle}>Detailed case study coming soon</h1>
-        <button onClick={onBack} className="font-semibold underline">Back to Showcase</button>
+        <a href={backHref} className="font-semibold underline">Back to Showcase</a>
       </section>
     );
   }
@@ -206,9 +208,9 @@ export default function PolicyReport({ story, onBack, shareButton }: {
         <div className={`${contentWidth} flex flex-col gap-5 py-7 sm:py-10 md:flex-row md:items-center md:justify-between`}>
           <div>
             <div className="mb-3 flex items-center gap-3 text-sm text-slate-300">
-              <button onClick={onBack} className="inline-flex cursor-pointer items-center gap-2 font-semibold text-white hover:underline">
+              <a href={backHref} className="inline-flex cursor-pointer items-center gap-2 font-semibold text-white hover:underline">
                 <ArrowLeft size={16} /> Back to Showcase
-              </button>
+              </a>
               <span aria-hidden="true" className="text-white/40">/</span>
               <span>Story #{story.id}</span>
             </div>

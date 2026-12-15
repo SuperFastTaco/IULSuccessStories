@@ -295,9 +295,9 @@ export default function RothConversionCalculator() {
           <div className="inline-flex items-center gap-2 bg-sage-soft dark:bg-emerald-950/40 text-sage-dark dark:text-emerald-400 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase">
             <Sparkles size={13} className="animate-pulse" /> Advanced Strategy Tool
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Roth Conversion <span className="text-primary font-bold">Tax Sandbox</span>
-          </h2>
+          </h1>
           <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
             Compare a traditional, tax-deferred no-conversion IRA path against an aggressive Roth conversion strategy. Model multi-year distribution schedules, future tax rate shocks, and retirement income solving.
           </p>
@@ -823,9 +823,9 @@ export default function RothConversionCalculator() {
                 <span className="text-[10px] font-black tracking-widest uppercase block" style={{ color: '#7cb342' }}>
                   Roth Conversion Analysis
                 </span>
-                <h1 className="text-[28px] font-black tracking-tight leading-none" style={{ color: '#0f172a' }}>
+                <h2 className="text-[28px] font-black tracking-tight leading-none" style={{ color: '#0f172a' }}>
                   Tax Comparison Report
-                </h1>
+                </h2>
                 <p className="text-[11px] font-medium" style={{ color: '#94a3b8' }}>
                   Tax comparison through age {inputs.deathAge}
                 </p>

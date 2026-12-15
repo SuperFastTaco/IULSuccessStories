@@ -1,6 +1,6 @@
 import "dotenv/config";
 import express from "express";
-import { createServer as createViteServer } from "vite";
+import { htmlFile, legacyRoute, pageAt } from "./src/routes";
 import path from "path";
 import crypto from "crypto";
 
@@ -203,22 +203,36 @@ async function startServer() {
     }
   });
 
-  // Vite middleware for development
-  if (!isProduction) {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: "spa",
+  app.get("*", (req, res, next) => {
+    const route = legacyRoute(new URL(req.originalUrl, "http://localhost"));
+    if (route?.status === 404) return res.status(404).send("Page not found");
+    if (route?.status === 308) return res.redirect(308, route.location);
+
+    const pathOnly = req.path.replace(/\/$|\.html$/, "");
+    const page = pageAt(pathOnly === "/index" ? "/" : pathOnly || "/");
+    if (page && page.path !== req.path) {
+      return res.redirect(308, page.path + req.originalUrl.slice(req.path.length));
+    }
+    if (page && isProduction) {
+      return res.sendFile(path.resolve("dist", htmlFile(page)));
+    }
+    next();
+  });
+
+  if (isProduction) {
+    app.use(express.static(path.resolve("dist"), { index: false, redirect: false }));
+  } else {
+    const { createServer } = await import("vite");
+    const vite = await createServer({ server: { middlewareMode: true }, appType: "mpa" });
+    app.use((req, _res, next) => {
+      if (pageAt(req.path)) req.url = "/index.html" + req.url.slice(req.path.length);
+      next();
     });
     app.use(vite.middlewares);
-  } else {
-    const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
-    app.get("*", (req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
-    });
   }
+  app.use((_req, res) => res.status(404).send("Page not found"));
 
-  app.listen(PORT, "0.0.0.0", () => {
+  app.listen(PORT, process.env.HOST || "0.0.0.0", () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
 }

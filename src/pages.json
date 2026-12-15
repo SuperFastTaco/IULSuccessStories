@@ -1,0 +1,213 @@
+[
+  {
+    "path": "/",
+    "nav": "Home",
+    "title": "Real IUL Policy Results and Case Studies | IUL Success Stories",
+    "description": "Compare real indexed universal life policies with their original illustrations. Explore premiums, charges, accumulation values and shortfalls."
+  },
+  {
+    "path": "/stories",
+    "nav": "Stories",
+    "title": "IUL Case Studies | Actual Results vs. Illustrations",
+    "description": "Browse {count} indexed universal life case studies and compare annual policy values with the projections made when each policy was issued."
+  },
+  {
+    "path": "/education",
+    "nav": "Education",
+    "title": "Indexed Universal Life Guides | IUL Success Stories",
+    "description": "Learn how IUL funding, charges, index credits and guarantees work. Explore worked examples and the policy results behind them."
+  },
+  {
+    "path": "/how-it-works",
+    "nav": "How it Works",
+    "title": "How We Track IUL Policy Performance",
+    "description": "See how annual statements and original illustrations are used to compare premiums, interest credits and accumulation values over time."
+  },
+  {
+    "path": "/calculator",
+    "nav": "Calculator",
+    "title": "IUL Index Crediting and Roth Conversion Calculators",
+    "description": "Explore historical index credits under different caps, floors and participation rates, or use the Roth conversion calculator."
+  },
+  {
+    "path": "/contact",
+    "nav": "Contact",
+    "title": "Contact IUL Success Stories | Questions and Feedback",
+    "description": "Read about the educational purpose of IUL Success Stories and share feedback about the site and its policy comparisons."
+  },
+  {
+    "path": "/stories/1",
+    "nav": "Stories",
+    "storyId": 1,
+    "title": "Max-Funded IUL Case Study | Premiums and Policy Charges",
+    "description": "Follow the funding of an IUL policy issued in 2017 and compare its annual credits, charges and accumulation values with the original illustration."
+  },
+  {
+    "path": "/stories/2",
+    "nav": "Stories",
+    "storyId": 2,
+    "title": "IUL Through the 2008 Downturn | A Policy Case Study",
+    "description": "See how an IUL policy issued in 2008 progressed through zero-credit years after $220,000 in premiums during its first five years."
+  },
+  {
+    "path": "/stories/3",
+    "nav": "Stories",
+    "storyId": 3,
+    "title": "IUL Case Study | $1.23 Million in Premiums Over 12 Years",
+    "description": "Compare 12 years of annual values with the illustration and see what happened in a year with no additional premium."
+  },
+  {
+    "path": "/stories/4",
+    "nav": "Stories",
+    "storyId": 4,
+    "title": "16 Years of IUL Policy Results | Actual vs. Illustrated",
+    "description": "Review annual credits, premiums and accumulation values across 16 years for an IUL policy issued at age 44."
+  },
+  {
+    "path": "/stories/5",
+    "nav": "Stories",
+    "storyId": 5,
+    "title": "IUL at Age 28 | A 14-Year Policy Comparison",
+    "description": "Follow 14 years of annual policy results for a policy issued at age 28. Compare premiums and actual values with the illustration."
+  },
+  {
+    "path": "/stories/6",
+    "nav": "Stories",
+    "storyId": 6,
+    "title": "Premium Financing and IUL | A 10-Year Case Study",
+    "description": "Examine a premium-financed policy that moved from ahead of its illustration to behind it, including the timing of credits and borrowing."
+  },
+  {
+    "path": "/stories/7",
+    "nav": "Stories",
+    "storyId": 7,
+    "title": "IUL Case Study | Seven Years of High Premiums",
+    "description": "Compare ten years of policy values with the original illustration after nearly $9 million in premiums during the first seven years."
+  },
+  {
+    "path": "/stories/8",
+    "nav": "Stories",
+    "storyId": 8,
+    "title": "First-Year IUL Results | Index Credits and Initial Costs",
+    "description": "See how initial charges and a 14.15% first-year index credit relate to accumulation value in this individual policy."
+  },
+  {
+    "path": "/stories/9",
+    "nav": "Stories",
+    "storyId": 9,
+    "title": "A $37 Million IUL Policy | 11 Years of Results",
+    "description": "Review the premiums, annual credits, accumulation values and death benefits of a large IUL policy over its first 11 years."
+  },
+  {
+    "path": "/stories/10",
+    "nav": "Stories",
+    "storyId": 10,
+    "title": "IUL Below Illustration | When Premiums Fall Short",
+    "description": "Compare planned and actual premium payments and see how a gap in funding affected this six-year policy comparison."
+  },
+  {
+    "path": "/stories/11",
+    "nav": "Stories",
+    "storyId": 11,
+    "title": "IUL Below Illustration Despite Additional Premiums",
+    "description": "See how actual credits compared with a 6% illustrated assumption and why extra premium alone did not bring this policy up to plan."
+  },
+  {
+    "path": "/stories/12",
+    "nav": "Stories",
+    "storyId": 12,
+    "title": "IUL Case Study | What Happened After Payments Stopped",
+    "description": "Track a policy issued at age 54 through 11 years, including five years without additional premiums after the sixth payment."
+  },
+  {
+    "path": "/stories/13",
+    "nav": "Stories",
+    "storyId": 13,
+    "title": "12-Year IUL Shortfall | Actual vs. Projected Values",
+    "description": "Compare an illustrated $733,235 with actual accumulation of about $686,897 after 12 years, including an additional premium in year 12."
+  },
+  {
+    "path": "/stories/14",
+    "nav": "Stories",
+    "storyId": 14,
+    "title": "IUL Death Claim Paid | A $39.46 Million Case Study",
+    "description": "Review the policy’s final statement, coverage history and separately reported death claim payment. Compare the recorded values with the illustration."
+  },
+  {
+    "path": "/stories/15",
+    "nav": "Stories",
+    "storyId": 15,
+    "title": "IUL Above Illustration | The Effect of an Extra Premium",
+    "description": "See why an additional $50,000 in premiums and a different death benefit option matter when comparing actual and illustrated values."
+  },
+  {
+    "path": "/stories/16",
+    "nav": "Stories",
+    "storyId": 16,
+    "title": "3-Year IUL Case Study | Actual vs. Illustrated Results",
+    "description": "Compare $332,471 in actual accumulation with $348,595 illustrated after three annual premiums of $125,000. See how credits and charges affected the result."
+  },
+  {
+    "path": "/education/life-insurance-history",
+    "nav": "Education",
+    "educationId": 1,
+    "title": "From Term Life to Indexed Universal Life Insurance",
+    "description": "Trace the development of term, whole life, universal life and indexed universal life coverage and the different ways each policy works."
+  },
+  {
+    "path": "/education/why-iul",
+    "nav": "Education",
+    "educationId": 8,
+    "title": "Why Consider IUL? | Coverage and Index Crediting",
+    "description": "Explore the reasons people consider indexed universal life insurance, including death benefit protection and index-linked interest credits."
+  },
+  {
+    "path": "/education/max-funded-iul",
+    "nav": "Education",
+    "educationId": 9,
+    "title": "What Is a Max-Funded IUL? | Premiums and the 7-Pay Test",
+    "description": "Learn how premium limits and death benefit design shape a max-funded IUL, with an illustrated funding example and an explanation of the 7-pay test."
+  },
+  {
+    "path": "/education/iul-premium-limits",
+    "nav": "Education",
+    "educationId": 10,
+    "title": "IUL Premium Limits | GSP, GLP and the 7-Pay Test",
+    "description": "Work through how guideline single premiums, guideline level premiums and the 7-pay test affect IUL funding using numerical examples."
+  },
+  {
+    "path": "/education/iul-policy-design",
+    "nav": "Education",
+    "educationId": 11,
+    "title": "IUL Policy Design | Comparing Premiums and Charges",
+    "description": "Examine two approaches to IUL design and compare the effect of death benefit choices, premiums and insurance charges on policy values."
+  },
+  {
+    "path": "/education/iul-through-2008",
+    "nav": "Education",
+    "educationId": 12,
+    "title": "An IUL Policy Through 2008 | Reading 19 Years of Results",
+    "description": "Follow one policy through the financial crisis and later crediting years, then compare its annual values with the original illustration."
+  },
+  {
+    "path": "/education/iul-guarantees",
+    "nav": "Education",
+    "educationId": 13,
+    "title": "How to Read the Guaranteed Ledger in an IUL Illustration",
+    "description": "Explore how contractual minimum credits and maximum insurance charges shape the guaranteed values shown in an IUL illustration."
+  },
+  {
+    "path": "/education/iul-average-crediting-rate",
+    "nav": "Education",
+    "educationId": 14,
+    "title": "Why an Average Rate Can Hide Differences in IUL Results",
+    "description": "Explore how the sequence of annual credits can change policy values compared with a projection using one constant rate."
+  },
+  {
+    "path": "/education/iul-hedging",
+    "nav": "Education",
+    "educationId": 15,
+    "title": "How IUL Hedging Works | Index Caps and Floors",
+    "description": "Follow a worked example of how insurers use an options budget and fixed-interest assets to support index crediting, caps and floors."
+  }
+]
