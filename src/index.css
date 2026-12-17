@@ -48,3 +48,24 @@
     scrollbar-width: none;
   }
 }
+
+@layer components {
+  .calc-grid {
+    @apply grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8;
+  }
+  .calc-card {
+    @apply min-w-0 rounded-md border border-slate-200 bg-white shadow-sm;
+  }
+  .calc-field {
+    @apply h-10 w-full min-w-0 rounded border border-slate-300 bg-white px-3 text-base text-slate-900 outline-offset-2 focus:outline-2 focus:outline-[#4a6f3c] sm:text-sm;
+  }
+  .calc-label {
+    @apply block text-sm font-semibold text-slate-700;
+  }
+  .calc-toggle {
+    @apply grid grid-cols-2 rounded-md border border-slate-300 bg-slate-50 p-0.5;
+  }
+  .calc-toggle button {
+    @apply min-h-10 cursor-pointer rounded text-sm font-semibold text-slate-600 hover:text-slate-950 aria-pressed:bg-[#4a6f3c] aria-pressed:text-white;
+  }
+}
