@@ -2042,18 +2042,18 @@ export const STORIES: SuccessStory[] = [
   },
   {
     id: 12,
-    title: "11 Year Old Policy Averaging 6.54%",
+    title: "12 Year Old Policy Averaging 6.04%",
     age: 54,
-    policyYears: 11,
-    return: "4.49%",
+    policyYears: 12,
+    return: "0.51%",
     category: "Stability",
     details: {
       totalPremium: "$67,200",
-      indexRate: "4.49%",
-      interestCredited: "$3,609",
-      accumulationValue: "$83,795",
+      indexRate: "0.51%",
+      interestCredited: "$425",
+      accumulationValue: "$83,708",
       deathBenefit: "$232,946",
-      costOfInsurance: "$384"
+      costOfInsurance: "$421"
     },
     actualLedger: [
       { year: 2015, premium: "13,350", rate: "0.00%", accum: "10,653", deathBenefit: "232,946" },
@@ -2067,6 +2067,7 @@ export const STORIES: SuccessStory[] = [
       { year: 2023, premium: "0", rate: "3.45%", accum: "78,648", deathBenefit: "232,946" },
       { year: 2024, premium: "0", rate: "4.78%", accum: "80,660", deathBenefit: "232,946" },
       { year: 2025, premium: "0", rate: "4.49%", accum: "83,795", deathBenefit: "232,946" },
+      { year: 2026, premium: "0", rate: "0.51%", accum: "83,708", deathBenefit: "232,946" },
     ],
     illustratedLedger: [
       { year: 1, premium: "13,350", rate: "7.00%", accum: "11,464", deathBenefit: "232,946" },
@@ -2080,10 +2081,11 @@ export const STORIES: SuccessStory[] = [
       { year: 9, premium: "0", rate: "7.00%", accum: "77,614", deathBenefit: "232,946" },
       { year: 10, premium: "0", rate: "7.00%", accum: "81,277", deathBenefit: "232,946" },
       { year: 11, premium: "0", rate: "7.00%", accum: "86,476", deathBenefit: "232,946" },
+      { year: 12, premium: "0", rate: "7.00%", accum: "92,006", deathBenefit: "232,946" },
     ],
-    actualTotals: { premium: "67,200", rate: "6.54%" },
+    actualTotals: { premium: "67,200", rate: "6.04%" },
     illustratedTotals: { premium: "67,200", rate: "7.00%" },
-    finalAnalysis: "This Allianz Life Pro+ policy was issued in December 2014 at age 54. It received $13,350 in each of its first five policy years and $450 in year six, for total premiums of $67,200, with no further premiums recorded through year 11. The latest supplied statement, ending December 23, 2025, shows an accumulation value of $83,794.75 and a level death benefit of $232,946. During that year, the policy earned $3,608.93 in interest credits at a blended index rate of 4.49%. After $384.10 in insurance charges and $90 in expense charges, accumulation value increased by $3,134.83. Across the 11 recorded years, the arithmetic average index crediting rate is 6.54%, before policy charges; this is not a net policy return. The supplied illustration, prepared in November 2014, assumed 7.00% and projected $86,476 in accumulation value at the end of year 11. Actual accumulation is $2,681.25, or approximately 3.10%, below that projection. The policy was ahead of the illustration at year seven, but the 0% credit in 2022 and subsequent rates below 7.00%, together with ongoing charges, brought it slightly below the original projection. This comparison uses accumulation values before loans and shows both the growth achieved and the difference from the original assumptions."
+    finalAnalysis: "This Allianz Life Pro+ policy was issued in December 2014 at age 54. It received $13,350 in each of its first five policy years and $450 in year six, totaling $67,200, with no further premiums through year twelve. The latest supplied statement covers December 24, 2025 through December 23, 2026 and reports $83,708.49 in accumulation value and a level death benefit of $232,946. The two funded accounts were allocated equally: the Bloomberg account credited 0.00% and the PIMCO account credited 1.02%, producing a blended annual crediting rate of 0.51%. Interest credits totaled $425.00. Insurance charges of $421.26 and expense charges of $90.00 exceeded those credits by $86.26, reducing accumulation from $83,794.75 to $83,708.49. Across twelve completed years, the arithmetic average annual index crediting rate is 6.04% before policy charges, including zero-credit years. This average is not a compounded return or policy IRR. The original November 2014 illustration assumed 7.00% and projected $92,006 in accumulation value at the end of year twelve. Actual accumulation is $8,297.51, or approximately 9.02%, below that projection with matching cumulative premiums in the displayed ledgers. The illustration's printed premium subtotal differs by $1 from its displayed annual rows; the reference spreadsheet documents this rounding difference. The policy was ahead of the illustration at year seven, but subsequent lower credits and ongoing charges have widened the shortfall. This comparison uses accumulation values before loans and aligns matching completed policy years. It shows both the accumulated value and continuing insurance protection; future performance is not guaranteed."
   },
   {
     "id": 13,
