@@ -1928,19 +1928,19 @@ export const STORIES: SuccessStory[] = [
     finalAnalysis: "This policy is just one year old, but it's already showing strong performance. Despite high initial costs, the policy has achieved a 14.15% index rate in its first year, resulting in an accumulation value of $72,496, which is ahead of the original illustration's projection of $67,597. This demonstrates the potential for IUL policies to outperform expectations even in their early stages, providing both growth and a significant death benefit."
   },
   { 
-    id: 9, 
-    title: "$37M Policy Far Ahead of Schedule", 
-    age: 59, 
-    policyYears: 11, 
-    return: "2.85%", 
+    id: 9,
+    title: "$37.8M Policy After 12 Years",
+    age: 58,
+    policyYears: 12,
+    return: "0.00%",
     category: "Growth",
     details: {
       totalPremium: "$14,214,552",
-      indexRate: "2.85%",
-      interestCredited: "$457,914",
-      accumulationValue: "$16,468,963",
-      deathBenefit: "$37,968,963",
-      costOfInsurance: "$154,598"
+      indexRate: "0.00%",
+      interestCredited: "$0",
+      accumulationValue: "$16,298,041",
+      deathBenefit: "$37,782,243",
+      costOfInsurance: "$170,832"
     },
     actualLedger: [
       { year: 2015, premium: "1,579,395", rate: "0.00%", accum: "1,241,447", deathBenefit: "24,219,378" },
@@ -1954,6 +1954,7 @@ export const STORIES: SuccessStory[] = [
       { year: 2023, premium: "1,579,394", rate: "2.88%", accum: "14,785,854", deathBenefit: "36,285,854" },
       { year: 2024, premium: "0", rate: "11.39%", accum: "16,165,736", deathBenefit: "37,665,736" },
       { year: 2025, premium: "0", rate: "2.85%", accum: "16,468,963", deathBenefit: "37,968,963" },
+      { year: 2026, premium: "0", rate: "0.00%", accum: "16,298,041", deathBenefit: "37,782,243" },
     ],
     illustratedLedger: [
       { year: 1, premium: "1,579,395", rate: "7.00%", accum: "1,336,657", deathBenefit: "22,836,657" },
@@ -1965,12 +1966,13 @@ export const STORIES: SuccessStory[] = [
       { year: 7, premium: "1,579,395", rate: "7.00%", accum: "11,268,839", deathBenefit: "32,768,839" },
       { year: 8, premium: "0", rate: "7.00%", accum: "11,823,364", deathBenefit: "21,500,000" },
       { year: 9, premium: "0", rate: "7.00%", accum: "12,426,207", deathBenefit: "21,500,000" },
-      { year: 10, premium: "0", rate: "7.00%", accum: "13,082,060", deathBenefit: "21,500,000" },
+      { year: 10, premium: "0", rate: "7.00%", accum: "13,082,069", deathBenefit: "21,500,000" },
       { year: 11, premium: "0", rate: "7.00%", accum: "13,728,794", deathBenefit: "21,500,000" },
+      { year: 12, premium: "0", rate: "7.00%", accum: "14,459,857", deathBenefit: "21,500,000" },
     ],
-    actualTotals: { premium: "14,214,552", rate: "6.50%" },
+    actualTotals: { premium: "14,214,552", rate: "5.96%" },
     illustratedTotals: { premium: "11,055,765", rate: "7.00%" },
-    finalAnalysis: "This massive $37 million policy represents the pinnacle of high-performance IUL strategies. With over $14 million in premiums paid, the policy has achieved an accumulation value of $16.4 million in just 11 years, significantly outperforming the original illustration's projection of $13.7 million. Despite market volatility, including years with 0% credits, the policy's ability to capture high-performance years (like the 21.04% credit in 2017) has propelled it far ahead of schedule. This case study demonstrates how 'big numbers' and strategic funding can create a powerful financial engine that provides both substantial cash value growth and an extraordinary death benefit."
+    finalAnalysis: "This policy was issued in December 2014 at age 58. Through year twelve, actual premiums totaled $14,214,552 across nine payments. The original illustration showed seven payments totaling about $11.06 million. The statement ending December 4, 2026 reports no premium or interest for the year. The funded Bloomberg US Dynamic Balance annual point-to-point III account credited 0.00%. Insurance charges of $170,832.24 and expense charges of $90.00 reduced accumulation by $170,922.24 to $16,298,041.16. The arithmetic average annual index crediting rate across twelve years is 5.96% before policy charges. The original illustration assumed 7.00% and projected year-twelve accumulation of $14,459,857. Actual accumulation was $1,838,184.16 above that projection, or 12.71%, with about $3.16 million in additional premiums and a lower average crediting rate. The carrier reports a death benefit of $37,782,243.07 under the policy's continuing Option B coverage. The illustrated coverage switched to a level $21.5 million under Option A in year eight. The comparison uses accumulation value and shows coverage on the established basis before deductions. Future results may differ from both the actual history and the original projections."
   },
   { 
     id: 10, 
