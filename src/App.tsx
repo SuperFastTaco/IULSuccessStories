@@ -1974,20 +1974,20 @@ export const STORIES: SuccessStory[] = [
     illustratedTotals: { premium: "11,055,765", rate: "7.00%" },
     finalAnalysis: "This policy was issued in December 2014 at age 58. Through year twelve, actual premiums totaled $14,214,552 across nine payments. The original illustration showed seven payments totaling about $11.06 million. The statement ending December 4, 2026 reports no premium or interest for the year. The funded Bloomberg US Dynamic Balance annual point-to-point III account credited 0.00%. Insurance charges of $170,832.24 and expense charges of $90.00 reduced accumulation by $170,922.24 to $16,298,041.16. The arithmetic average annual index crediting rate across twelve years is 5.96% before policy charges. The original illustration assumed 7.00% and projected year-twelve accumulation of $14,459,857. Actual accumulation was $1,838,184.16 above that projection, or 12.71%, with about $3.16 million in additional premiums and a lower average crediting rate. The carrier reports a death benefit of $37,782,243.07 under the policy's continuing Option B coverage. The illustrated coverage switched to a level $21.5 million under Option A in year eight. The comparison uses accumulation value and shows coverage on the established basis before deductions. Future results may differ from both the actual history and the original projections."
   },
-  { 
-    id: 10, 
-    title: "Behind Plan, Underpaid Premiums", 
-    age: 53, 
-    policyYears: 6, 
-    return: "8.53%", 
+  {
+    id: 10,
+    title: "Behind Illustration After 7 Years",
+    age: 53,
+    policyYears: 7,
+    return: "8.70%",
     category: "Underperform",
     details: {
-      totalPremium: "$41,000",
-      indexRate: "8.53%",
-      interestCredited: "$2,341",
-      accumulationValue: "$33,159",
-      deathBenefit: "$191,504",
-      costOfInsurance: "$2,577"
+      totalPremium: "$47,000",
+      indexRate: "8.70%",
+      interestCredited: "$2,889",
+      accumulationValue: "$39,374",
+      deathBenefit: "$196,747",
+      costOfInsurance: "$632"
     },
     actualLedger: [
       { year: 2020, premium: "11,000", rate: "0.00%", accum: "8,652", deathBenefit: "188,198" },
@@ -1996,6 +1996,7 @@ export const STORIES: SuccessStory[] = [
       { year: 2023, premium: "6,000", rate: "5.76%", accum: "21,866", deathBenefit: "201,320" },
       { year: 2024, premium: "6,000", rate: "9.25%", accum: "27,397", deathBenefit: "196,523" },
       { year: 2025, premium: "6,000", rate: "8.53%", accum: "33,159", deathBenefit: "191,504" },
+      { year: 2026, premium: "6,000", rate: "8.70%", accum: "39,374", deathBenefit: "196,747" },
     ],
     illustratedLedger: [
       { year: 1, premium: "11,000", rate: "6.00%", accum: "9,082", deathBenefit: "188,536" },
@@ -2004,10 +2005,11 @@ export const STORIES: SuccessStory[] = [
       { year: 4, premium: "8,145", rate: "6.00%", accum: "30,661", deathBenefit: "199,615" },
       { year: 5, premium: "7,953", rate: "6.00%", accum: "38,123", deathBenefit: "196,052" },
       { year: 6, premium: "14,894", rate: "6.00%", accum: "52,836", deathBenefit: "199,189" },
+      { year: 7, premium: "14,894", rate: "6.00%", accum: "68,306", deathBenefit: "197,254" },
     ],
-    actualTotals: { premium: "41,000", rate: "5.95%" },
-    illustratedTotals: { premium: "58,933", rate: "6.00%" },
-    finalAnalysis: "The reason the policy is behind is mostly from the client not paying the planned premium. Past missed premiums can be caught up but it wll still be behind."
+    actualTotals: { premium: "47,000", rate: "6.34%" },
+    illustratedTotals: { premium: "73,827", rate: "6.00%" },
+    finalAnalysis: "This policy was issued in December 2019 at age 53. The statement ending December 15, 2026 reports $6,000 in premiums for the year and $47,000 since issue. The annual weighted index credit was 8.70%, and the policy earned $2,888.59 in interest across its strategies. After $631.76 in cost of insurance and $2,042.24 in contract expenses, accumulation rose by $6,214.59 to $39,373.84. The carrier reported a year-end death benefit of $196,747.14. In 2025, the statement reported an 8.53% weighted index credit and $33,159.25 in accumulation. The 2025 cost of insurance was $550.56, with a separate $2,027.90 in contract expenses. Over seven years, actual index credits averaged 6.34% before policy charges, compared with the original illustration's 6.00% index assumption. The illustration showed $73,827 in premiums through year seven, $26,827 more than the policy received. It projected $68,306 in accumulation, leaving actual accumulation $28,932.16 below that projection, or 42.36%. The funding difference helps explain why the balance trails the illustration even though the average index credit exceeded the original assumption. The ledgers compare accumulated values before outstanding policy debt and show death benefits as reported by each source."
   },
   { 
     id: 11, 
