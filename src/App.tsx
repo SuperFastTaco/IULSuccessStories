@@ -652,6 +652,7 @@ export interface SuccessStory {
   age: number;
   policyYears: number;
   return: string;
+  includesFixedCredits?: boolean;
   category: string;
   details?: {
     totalPremium: string;
@@ -1816,20 +1817,21 @@ export const STORIES: SuccessStory[] = [
     illustratedTotals: { premium: "75,600", rate: "7.00%" },
     finalAnalysis: "This 14-year-old policy, issued to a 28-year-old client, demonstrates the power of starting early and the stability of the IUL strategy. With a total premium of $58,964 paid, the policy has grown to an accumulation value of $90,036. Over the 14-year period, the policy has achieved an average annual return of 6.80%, tracking closely with the original illustration's 7.00% projection. This case study highlights how consistent funding and market-linked growth can build significant cash value over time, while maintaining a substantial death benefit for long-term security."
   },
-  { 
-    id: 6, 
-    title: "10 Year Old Premium Finance Policy", 
-    age: 54, 
-    policyYears: 10, 
-    return: "3.75%", 
+  {
+    id: 6,
+    title: "Premium-Financed Policy After 11 Years",
+    age: 53,
+    policyYears: 11,
+    return: "2.22%",
+    includesFixedCredits: true,
     category: "Stability",
     details: {
       totalPremium: "$1,590,561",
-      indexRate: "3.75%",
-      interestCredited: "$7,531",
-      accumulationValue: "$1,701,487",
+      indexRate: "2.22%",
+      interestCredited: "$33,129",
+      accumulationValue: "$1,735,815",
       deathBenefit: "$3,649,596",
-      costOfInsurance: "$30,229"
+      costOfInsurance: "$8,954"
     },
     actualLedger: [
       { year: 2016, premium: "227,223", rate: "6.98%", accum: "196,026", deathBenefit: "3,842,698" },
@@ -1842,6 +1844,7 @@ export const STORIES: SuccessStory[] = [
       { year: 2023, premium: "0", rate: "2.28%", accum: "1,611,282", deathBenefit: "3,649,596" },
       { year: 2024, premium: "0", rate: "5.50%", accum: "1,669,033", deathBenefit: "3,649,596" },
       { year: 2025, premium: "0", rate: "3.75%", accum: "1,701,487", deathBenefit: "3,649,596" },
+      { year: 2026, premium: "0", rate: "2.22%", accum: "1,735,815", deathBenefit: "3,649,596" },
     ],
     illustratedLedger: [
       { year: 1, premium: "227,223", rate: "6.86%", accum: "195,799", deathBenefit: "3,845,395" },
@@ -1854,10 +1857,11 @@ export const STORIES: SuccessStory[] = [
       { year: 8, premium: "0", rate: "6.86%", accum: "1,735,011", deathBenefit: "3,649,596" },
       { year: 9, premium: "0", rate: "6.86%", accum: "1,822,289", deathBenefit: "3,649,596" },
       { year: 10, premium: "0", rate: "6.86%", accum: "1,916,597", deathBenefit: "3,649,596" },
+      { year: 11, premium: "0", rate: "6.00%", accum: "2,035,140", deathBenefit: "3,649,596" },
     ],
-    actualTotals: { premium: "1,590,561", rate: "6.18%" },
-    illustratedTotals: { premium: "1,590,561", rate: "6.86%" },
-    finalAnalysis: "The policy started off ahead of schedule and fell behind after 3 years of below average index credits and because the client took an unplanned loan sooner than expected. Despite these challenges, the policy maintains a significant accumulation value of $1,701,487 and continues to provide a substantial death benefit, demonstrating the long-term viability of the premium finance strategy even when adjustments are required."
+    actualTotals: { premium: "1,590,561", rate: "5.82%" },
+    illustratedTotals: { premium: "1,590,561", rate: "6.78%" },
+    finalAnalysis: "This premium-financed policy was issued in December 2015 at age 53. The statement ending December 17, 2026 completes policy year eleven. No premium was paid during the year. The statement reports $33,129.03 in interest credits and a separate $10,241.78 accumulation bonus. After $8,953.86 in insurance charges and $90.00 in expenses, accumulation rose by $34,326.95 to $1,735,814.56. The 2026 crediting rate of 2.22% is the allocation-weighted rate across the funded indexed and fixed strategies before policy charges and excludes the bonus. Across eleven years, the recorded annual rates averaged 5.82%. The original illustration assumed 6.86% for the first ten years and 6.00% for year eleven, which projected $2,035,140 in accumulation. Actual accumulation was $299,325.44 below that projection, or 14.71%, with approximately $1.59 million in cumulative premiums on each side. The comparison uses accumulation values and the underlying level death benefit of $3,649,596 before deductions."
   },
   { 
     id: 7, 

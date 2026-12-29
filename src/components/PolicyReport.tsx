@@ -80,10 +80,11 @@ function ReportNavigation({ shareButton }: { shareButton: ReactNode }) {
   );
 }
 
-function Ledger({ rows, totals, actual }: {
+function Ledger({ rows, totals, actual, includesFixedCredits }: {
   rows: SuccessStory['actualLedger'];
   totals: SuccessStory['actualTotals'];
   actual: boolean;
+  includesFixedCredits?: boolean;
 }) {
   const title = actual ? 'Actual policy performance' : 'Original illustration';
   return (
@@ -97,7 +98,7 @@ function Ledger({ rows, totals, actual }: {
             <tr>
               <th scope="col" className="text-left">{actual ? 'Year' : <>Policy<br />year</>}</th>
               <th scope="col">Premium<br />paid</th>
-              <th scope="col">Index<br />rate</th>
+              <th scope="col">{includesFixedCredits ? 'Crediting' : 'Index'}<br />rate</th>
               <th scope="col">Accum.<br />value</th>
               <th scope="col">Death<br />benefit</th>
             </tr>
@@ -197,7 +198,7 @@ export default function PolicyReport({ story, backHref, shareButton }: {
     ['Total premiums paid', details.totalPremium],
     ['Accumulation value', details.accumulationValue],
     [deathClaim ? 'Death benefit at last statement' : 'Death benefit', details.deathBenefit],
-    [deathClaim ? 'Final annual crediting rate' : 'Latest index rate', details.indexRate],
+    [deathClaim ? 'Final annual crediting rate' : story.includesFixedCredits ? 'Latest crediting rate' : 'Latest index rate', details.indexRate],
     [deathClaim ? 'Final year interest credits' : `Interest credited in ${lastYear}`, details.interestCredited],
     [deathClaim ? 'Final year cost of insurance' : `Cost of insurance in ${lastYear}`, details.costOfInsurance],
   ];
@@ -270,7 +271,7 @@ export default function PolicyReport({ story, backHref, shareButton }: {
             </p>
           )}
           <div className="grid gap-6 lg:grid-cols-2">
-            <Ledger rows={actualLedger} totals={story.actualTotals} actual />
+            <Ledger rows={actualLedger} totals={story.actualTotals} actual includesFixedCredits={story.includesFixedCredits} />
             <Ledger rows={illustratedLedger} totals={story.illustratedTotals} actual={false} />
           </div>
           <p className="mt-4 text-sm leading-5 text-slate-600">Dollar amounts are in USD. Average rates cover the years shown and exclude policy charges.</p>
